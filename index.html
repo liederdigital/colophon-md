@@ -514,7 +514,7 @@ footer p { max-width: var(--prose); margin: 0 0 0.5rem; }
           <p>When a checkout bug turns up in v1.3, git bisect finds the commit—and the colophon adds the missing context: on August 28, Claude Code built checkout on Sonnet 5.5 instead of Opus 5.5. The Unknowns are honest gaps, because those tools didn’t show which model they used.</p>
           <details class="rows">
             <summary>Show the same history as rows in COLOPHON.md</summary>
-            <div class="table-scroll wide">
+            <div class="table-scroll wide" tabindex="0" role="region" aria-label="Builder history">
               <table>
                 <thead><tr><th scope="col">Date</th><th scope="col">Builder</th><th scope="col">Role</th><th scope="col">Surface</th><th scope="col">Model / mode</th><th scope="col">Contribution</th></tr></thead>
                 <tbody>
@@ -627,7 +627,7 @@ This project keeps COLOPHON.md at the root: a short, honest record of which tool
       <h2 id="fits">Where it fits</h2>
       <p>COLOPHON.md sits beside the files a repository already has. Each one answers a different question.</p>
     </div>
-    <div class="table-scroll prose">
+    <div class="table-scroll prose" tabindex="0" role="region" aria-labelledby="fits">
       <table>
         <thead><tr><th scope="col">File</th><th scope="col">What it records</th><th scope="col">Written for</th></tr></thead>
         <tbody>
