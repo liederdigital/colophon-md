@@ -9,6 +9,7 @@ never change after release.
 
 ## Site notes (no format version change)
 
+- **December 3, 2026:** In the living guide and the site FAQ, noted that human sign-off is what makes the record credible, that model names are as the tool reports them, and that subagent work can be marked "via subagent" without a new field.
 - **November 21, 2026:** Added the FAQ entry *"If the person who commits owns the code, why record the tools?"* to `index.html`.
 
 ## 1.3 (November 21, 2026)

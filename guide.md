@@ -75,7 +75,8 @@ Keep tools, models, settings, modes, surfaces, and editors separate:
 - **Tool version string:** When available, record the tool's own reported
   version (for example, from `claude --version` or the tool's About panel)
   instead of a vague label—stripping any usernames or hostnames.
-- **Model:** exact name and version.
+- **Model:** exact name and version. Model names are as reported by the tool;
+  if you need proof, check the tool's own logs.
 - **Setting:** how hard the model was told to think (reasoning, thinking, or
   effort level, such as `high` or `xhigh`).
 - **Mode:** how the tool itself ran, if it has modes (such as `plan`, `agent`,
@@ -111,10 +112,17 @@ has no `Convention` row yet):
 
 ## Roles, releases, and corrections
 
+The record is most credible where a human reviewed it and signed off. The file
+is a disclosure, not the agent's word alone.
+
 - Give each row a role in a word or two: `built`, `reviewed`, `tested`,
   `approved`, or `deployed`.
 - When you review work another tool or model built, add a `reviewed` row naming
   what you reviewed (a pull request or commit range) and your model.
+- When a main agent hands work to subagents, especially ones running a
+  different model, record that with one extra word or row—for example, note
+  "via subagent" on the row. That is recommended under the current format, not
+  a new required field.
 - Approvals usually show in Git already because a merge records who merged it;
   fill them in at your next update instead of asking.
 - When a release is prepared (version bump, tag, release branch, or owner says
