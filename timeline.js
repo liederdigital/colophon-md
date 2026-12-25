@@ -47,6 +47,7 @@
 
   function escapeXml(str) {
     return String(str == null ? "" : str)
+      .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uD800-\uDFFF\uFFFE\uFFFF]/gu, "")
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
@@ -54,10 +55,36 @@
       .replace(/'/g, "&#x27;");
   }
 
+  function parseRepoSlug(input) {
+    let value = String(input || "").trim();
+    if (/[\\\r\n]/.test(value) || /\/\.{1,2}(?:\/|$)/.test(value)) return null;
+    if (/^(?:www\.)?github\.com\//i.test(value)) value = "https://" + value;
+    if (/^https?:\/\//i.test(value)) {
+      let url;
+      try {
+        url = new URL(value);
+      } catch {
+        return null;
+      }
+      if (!/^(?:www\.)?github\.com$/i.test(url.host) || url.username || url.password) return null;
+      value = url.pathname.split("/").slice(1, 3).join("/");
+    }
+    const slug = value.replace(/\/$/, "").replace(/\.git$/i, "");
+    const parts = slug.split("/");
+    const validPart = (part) => /^[A-Za-z0-9_.-]{1,100}$/.test(part) && part !== "." && !part.includes("..");
+    if (parts.length !== 2 || !parts.every(validPart)) return null;
+    return slug;
+  }
+
+  function embedAlt(project, format) {
+    const alt = escapeXml(`Timeline of how ${project} was made`);
+    return format === "picture" ? alt : alt.replace(/[\\[\]]/g, "\\$&");
+  }
+
   function stripMarkdown(str) {
     return String(str == null ? "" : str)
-      .replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1")
-      .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+      // Stop at another opening delimiter instead of rescanning incomplete links.
+      .replace(/!?\[([^\[\]]*)\]\((?:[^()]|\([^()]*\))*\)/g, "$1")
       .replace(/`([^`]+)`/g, "$1")
       .replace(/\*\*([^*]+)\*\*/g, "$1")
       .replace(/\*([^*]+)\*/g, "$1")
@@ -95,20 +122,23 @@
     const lines = String(markdown || "").replace(/\r\n?/g, "\n").split("\n");
     const sections = [];
     let current = { heading: "", level: 0, lines: [] };
-    let inFence = false;
+    let fence = "";
     for (const line of lines) {
-      if (/^```/.test(line.trim())) {
-        inFence = !inFence;
-        current.lines.push(line);
+      if (fence) {
+        if (line.trim().startsWith(fence)) fence = "";
         continue;
       }
-      if (!inFence) {
-        const m = line.match(/^(#{1,6})\s+(.+?)\s*#*$/);
-        if (m) {
-          sections.push(current);
-          current = { heading: m[2].trim(), level: m[1].length, lines: [] };
-          continue;
-        }
+      const opening = line.trim().match(/^(`{3,}|~{3,})/);
+      if (opening) {
+        fence = opening[1];
+        current.lines.push("");
+        continue;
+      }
+      const m = line.match(/^(#{1,6})\s+(.+)/);
+      if (m) {
+        sections.push(current);
+        current = { heading: m[2].replace(/#+$/, "").trim(), level: m[1].length, lines: [] };
+        continue;
       }
       current.lines.push(line);
     }
@@ -178,7 +208,7 @@
       .replace(/,?\s+per\s+.*$/i, "")
       .replace(/,?\s+with\s+.*$/i, "")
       .replace(/\s+for\s+the\s+.*$/i, "")
-      .replace(/\s*\([^)]*\)\s*$/g, "")
+      .replace(/\([^()]*\)$/, "")
       .trim();
 
     if (!name) return clean;
@@ -193,7 +223,8 @@
     const lower = laneName.toLowerCase();
     if (lower === "you" || lower.startsWith("you (")) return true;
     for (const h of humanNames) {
-      if (h && (lower === h.toLowerCase() || lower.includes(h.toLowerCase()))) return true;
+      const name = h.toLowerCase();
+      if (lower === name || lower.startsWith(name + " ")) return true;
     }
     if (eventsForLane.length > 0 && eventsForLane.every((e) => /^not applicable$/i.test(e.model || ""))) {
       return true;
@@ -230,52 +261,64 @@
     return "built";
   }
 
-  function parseSingleDate(text, fallbackYear) {
-    const s = stripMarkdown(text).trim();
-    if (!s) return null;
+  // Match known month names so a preceding word or a year cannot become the day.
+  const monthName = `(${Object.keys(MONTHS).join("|")})`;
+  const monthFirst = new RegExp(String.raw`\b${monthName}\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b(?:,?\s+(\d{4})\b)?`, "i");
+  const dayFirst = new RegExp(String.raw`\b(\d{1,2})(?:st|nd|rd|th)?\s+${monthName}\b\.?(?:,?\s+(\d{4})\b)?`, "i");
+  const monthOnly = new RegExp(String.raw`\b${monthName}\.?\s+(\d{4})\b`, "i");
 
-    // 1. ISO date with optional time: 2026-10-15 or 2026-10-15 19:29 or 2026-10-15T19:29
-    const iso = s.match(/(\d{4})-(\d{1,2})-(\d{1,2})(?:[T\s]+(\d{1,2}):(\d{2}))?/);
+  function parseSingleDate(s, fallbackYear) {
+    const iso = s.match(/\b(\d{4})-(\d{1,2})-(\d{1,2})(?=T|\b)/);
+    let year, month, day, match;
+    let approximate = false;
     if (iso) {
-      const y = Number(iso[1]);
-      const m = Number(iso[2]) - 1;
-      const d = Number(iso[3]);
-      let hh = iso[4] != null ? Number(iso[4]) : 12;
-      const mm = iso[5] != null ? Number(iso[5]) : 0;
-      if (iso[4] == null) {
-        if (/\bmorning\b/i.test(s)) hh = 9;
-        else if (/\bafternoon\b/i.test(s)) hh = 15;
-        else if (/\bevening\b/i.test(s)) hh = 20;
-        else if (/\bnight\b/i.test(s)) hh = 22;
-      }
-      return Date.UTC(y, m, d, hh, mm);
+      match = iso;
+      year = Number(iso[1]);
+      month = Number(iso[2]) - 1;
+      day = Number(iso[3]);
+    } else if ((match = s.match(dayFirst))) {
+      year = match[3] ? Number(match[3]) : fallbackYear;
+      month = MONTHS[match[2].toLowerCase()];
+      day = Number(match[1]);
+    } else if ((match = s.match(monthFirst))) {
+      year = match[3] ? Number(match[3]) : fallbackYear;
+      month = MONTHS[match[1].toLowerCase()];
+      day = Number(match[2]);
+    } else if ((match = s.match(monthOnly))) {
+      year = Number(match[2]);
+      month = MONTHS[match[1].toLowerCase()];
+      day = 1;
+      approximate = true;
+    } else {
+      return null;
     }
 
-    // 2. Month name + day (+ optional year + optional 12h/24h time): "Sep 28, 9:22 PM", "Oct 30, 2026", "Feb 3"
-    const mdy = s.match(/\b([A-Za-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s+(\d{4}))?(?:,?\s+(?:about\s+)?(\d{1,2})(?::(\d{2}))?\s*(AM|PM)?)?/i);
-    if (mdy) {
-      const mon = MONTHS[mdy[1].toLowerCase()];
-      if (mon != null) {
-        const d = Number(mdy[2]);
-        const y = mdy[3] ? Number(mdy[3]) : (fallbackYear || new Date().getUTCFullYear());
-        let hh = 12;
-        let mm = 0;
-        if (mdy[4] != null) {
-          hh = Number(mdy[4]);
-          mm = mdy[5] != null ? Number(mdy[5]) : 0;
-          const ap = (mdy[6] || "").toUpperCase();
-          if (ap === "PM" && hh < 12) hh += 12;
-          if (ap === "AM" && hh === 12) hh = 0;
-        }
-        return Date.UTC(y, mon, d, hh, mm);
+    let hh = 12, mm = 0;
+    const rest = s.slice(match.index + match[0].length);
+    const time = rest.match(/^(?:T|,?\s+)(?:(?:about|at)\s+)?(\d+)(?::(\d*))?\s*(AM|PM)?/i);
+    if (time) {
+      hh = Number(time[1]);
+      mm = Number(time[2] || 0);
+      if (time[1].length > 2 || (time[2] != null && time[2].length !== 2) || hh > 23 || mm > 59) return null;
+      if (time[3]) {
+        if (hh < 1 || hh > 12) return null;
+        hh = hh % 12 + (time[3].toUpperCase() === "PM" ? 12 : 0);
       }
-    }
+    } else if (rest.startsWith("T")) return null;
+    else if (/\bmorning\b/i.test(s)) hh = 9;
+    else if (/\bafternoon\b/i.test(s)) hh = 15;
+    else if (/\bevening\b/i.test(s)) hh = 20;
+    else if (/\bnight\b/i.test(s)) hh = 22;
 
-    return null;
+    // Date normalizes invalid calendar dates, so check the result before using it.
+    const date = new Date(0);
+    date.setUTCFullYear(year, month, day);
+    date.setUTCHours(hh, mm);
+    if (date.getUTCMonth() !== month || date.getUTCDate() !== day) return null;
+    return { ms: date.getTime(), approximate };
   }
 
-  function parseDateField(raw, fallbackYear) {
-    const clean = stripMarkdown(raw);
+  function parseDateField(clean, fallbackYear) {
     if (!clean) return { ms: null, approximate: true, isBefore: false };
 
     const isBefore = /^before\b/i.test(clean);
@@ -283,17 +326,15 @@
     if (rangeMatch) {
       const a = parseSingleDate(rangeMatch[1], fallbackYear);
       const b = parseSingleDate(rangeMatch[2], fallbackYear);
-      if (a != null && b != null) {
-        return { ms: Math.round((a + b) / 2), approximate: true, isBefore: false };
-      }
-      if (a != null) return { ms: a, approximate: true, isBefore: false };
+      const ms = a && b ? Math.round((a.ms + b.ms) / 2) : null;
+      return { ms, approximate: true, isBefore: false };
     }
 
-    const ms = parseSingleDate(clean, fallbackYear);
-    if (ms == null) return { ms: null, approximate: true, isBefore };
+    const date = parseSingleDate(clean, fallbackYear);
+    if (!date) return { ms: null, approximate: true, isBefore };
     return {
-      ms: isBefore ? ms - 86400000 : ms,
-      approximate: isBefore || /\b(about|approx|around|evening|morning)\b/i.test(clean),
+      ms: isBefore ? date.ms - 86400000 : date.ms,
+      approximate: date.approximate || isBefore || /\b(about|approx|around|evening|morning|afternoon|night)\b/i.test(clean),
       isBefore,
     };
   }
@@ -323,20 +364,14 @@
     return idx;
   }
 
-  function detectMilestone(contribution, role) {
-    const text = stripMarkdown(contribution);
-    // Avoid tagging review-only rows with a version milestone if a build/release row carries it
-    const r = (role || "").trim();
-    if (/\bno code written\b/i.test(r) || (/^reviewed\b/i.test(r) && !/\bbuilt\b/i.test(r))) {
-      return null;
-    }
-    // Avoid mistaking a COLOPHON.md format upgrade (e.g. "from the v1.1.2 format to v1.2.4") for a project release
-    if (/\b(?:upgraded|updated|reformatted|migrated)\s+(?:this\s+file|colophon\.md)\b/i.test(text) && !/\binstructions\s+versions?\b/i.test(text)) {
-      return null;
-    }
-    const vMatch = text.match(/\b(?:released?\s+)?(v\d+\.\d+(?:\.\d+)?)\b/i);
-    if (vMatch) return vMatch[1];
-    const verMatch = text.match(/\bversions?\s+(\d+\.\d+(?:\.\d+)?)(?:\s+to\s+(\d+\.\d+(?:\.\d+)?))?/i);
+  function detectMilestone(text, kind, evidence) {
+    if (kind === "reviewed") return null;
+    // A version mentioned in passing (e.g. a dependency update) is not a release.
+    const tag = evidence.match(/(?:^|\btag\s+)v(\d+\.\d+(?:\.\d+)?)\b/i);
+    if (tag) return `v${tag[1]}`;
+    const release = text.match(/\b(?:released?|shipped|tagged|published)\s+(?:(?:format|version)\s+)?v?(\d+\.\d+(?:\.\d+)?)\b/i);
+    if (release) return `v${release[1]}`;
+    const verMatch = text.match(/(?:^|\bshipped\s+)instructions\s+versions?\s+(\d+\.\d+(?:\.\d+)?)(?:\s+(?:to|through)\s+(\d+\.\d+(?:\.\d+)?))?/i);
     if (verMatch) {
       return verMatch[2] ? `v${verMatch[1]}–${verMatch[2]}` : `v${verMatch[1]}`;
     }
@@ -361,6 +396,23 @@
     return (sp > 20 ? cut.slice(0, sp) : cut) + "…";
   }
 
+  // Fill each run of undated rows once. For sorting, put open-ended runs
+  // just outside the dated range. For drawing, keep them on the axis.
+  function eventTimes(events, edgeOffset) {
+    const times = events.map((e) => e.ms);
+    for (let i = 0; i < times.length; i++) {
+      if (times[i] != null) continue;
+      const start = i;
+      while (i < times.length && times[i] == null) i++;
+      const prev = times[start - 1];
+      const next = times[i];
+      const ms = prev == null ? next - edgeOffset
+        : next == null ? prev + edgeOffset : (prev + next) / 2;
+      times.fill(ms, start, i);
+    }
+    return times;
+  }
+
   function parseColophon(markdown, options) {
     const opts = Object.assign({ includeOrigins: false }, options || {});
     const sections = extractSections(markdown);
@@ -368,6 +420,7 @@
 
     let project = "";
     let timezone = "";
+    let eraYear;
     let specVersion = "";
     const humanNames = new Set();
 
@@ -394,7 +447,9 @@
             const name = val.split(/[(,:;]/)[0].trim();
             if (name && !/^unknown$/i.test(name)) humanNames.add(name);
           } else if (key === "era") {
-            const tz = val.match(/\(([^)]+)\)\s*$/);
+            const years = val.match(/\b\d{4}\b/g);
+            if (years) eraYear = Number(years[years.length - 1]);
+            const tz = val.match(/\(([^()]+)\)$/);
             if (tz) timezone = tz[1].trim();
           }
         }
@@ -415,44 +470,68 @@
       }
     }
 
-    // Find Builder history section (or first table with date+builder columns)
-    const historySec = sections.find((s) => /builder\s+history/i.test(s.heading));
-    const originsSec = sections.find((s) => /^origins\b/i.test(s.heading));
-    const hasOrigins = Boolean(originsSec && extractTables(originsSec.lines).length > 0);
+    // A history can span several tables and subsections, e.g. one per year.
+    const hasHistory = sections.some((s) => /builder\s+history/i.test(s.heading));
+    const tablesToRead = [];
+    let hasOrigins = false;
+    let foundFallback = false;
+    let group = null;
+    let yearHeading = null;
+    let historyYear;
+    for (const sec of sections) {
+      if (group && sec.level <= group.level) group = null;
+      if (yearHeading && sec.level <= yearHeading.level) yearHeading = null;
+      if (/builder\s+history/i.test(sec.heading)) {
+        group = { source: "history", level: sec.level };
+      } else if (/^origins\b/i.test(sec.heading)) {
+        group = { source: "origins", level: sec.level };
+      } else if (group && /^\d{4}$/.test(sec.heading)) {
+        yearHeading = sec;
+      }
+      if (!group && (hasHistory || foundFallback)) continue;
 
-    let tablesToRead = [];
-    if (historySec) {
-      const t = extractTables(historySec.lines);
-      if (t.length > 0) tablesToRead.push({ source: "history", table: t[0] });
-    }
-    if (opts.includeOrigins && hasOrigins) {
-      const t = extractTables(originsSec.lines);
-      if (t.length > 0) tablesToRead.push({ source: "origins", table: t[0] });
-    }
-    if (tablesToRead.length === 0) {
-      // Fallback: find any table that looks like a history table
-      for (const sec of sections) {
-        for (const t of extractTables(sec.lines)) {
-          const cols = mapColumns(t.header);
-          if (cols.date >= 0 && (cols.builder >= 0 || cols.contribution >= 0)) {
-            tablesToRead.push({ source: "fallback", table: t });
-            break;
+      const source = group ? group.source : "fallback";
+      for (const table of extractTables(sec.lines)) {
+        const cols = mapColumns(table.header);
+        if (cols.date < 0 || (cols.builder < 0 && cols.contribution < 0)) {
+          if (source === "history" && (cols.date >= 0 || cols.builder >= 0 || cols.contribution >= 0)) {
+            warnings.push("Skipped a Builder history table. Expected Date and either Builder or Contribution.");
+          }
+          continue;
+        }
+        if (source === "origins") {
+          if (table.rows.length === 0) continue;
+          hasOrigins = true;
+          if (!opts.includeOrigins) continue;
+        }
+        let year = yearHeading && Number(yearHeading.heading);
+        if (!year) {
+          for (const row of table.rows) {
+            const match = stripMarkdown(row[cols.date]).match(/\b\d{4}\b/);
+            if (match) {
+              year = Number(match[0]);
+              break;
+            }
           }
         }
-        if (tablesToRead.length > 0) break;
+        if (source !== "origins" && !historyYear) historyYear = year;
+        tablesToRead.push({ source, table, cols, year });
+        if (source === "fallback") {
+          foundFallback = true;
+          break;
+        }
       }
     }
 
-    // Find a fallback year from any 4-digit year in the document
-    const yearMatch = String(markdown || "").match(/\b(20\d{2})\b/);
-    const fallbackYear = yearMatch ? Number(yearMatch[1]) : new Date().getUTCFullYear();
+    const defaultYear = historyYear || eraYear || new Date().getUTCFullYear();
 
     const rawEvents = [];
     const outOfOrderPairs = [];
-    for (const entry of tablesToRead) {
-      const cols = mapColumns(entry.table.header);
-      // Check newest-first ordering on the primary Builder history table before reversing
-      if (entry.source === "history" && cols.date >= 0) {
+    for (const entry of tablesToRead.reverse()) {
+      const cols = entry.cols;
+      const fallbackYear = entry.year || defaultYear;
+      // Check newest-first ordering within each Builder history table before reversing.
+      if (entry.source === "history") {
         let prevDateMs = null;
         let prevDateRaw = "";
         for (const row of entry.table.rows) {
@@ -473,8 +552,8 @@
       }
       // Reverse rows because Builder history & Origins are newest-first
       const rows = entry.table.rows.slice().reverse();
-      rows.forEach((cells, idx) => {
-        const dateRaw = cols.date >= 0 ? stripMarkdown(cells[cols.date] || "") : "";
+      rows.forEach((cells) => {
+        const dateRaw = stripMarkdown(cells[cols.date] || "");
         const builderRaw = cols.builder >= 0 ? stripMarkdown(cells[cols.builder] || "") : "Unknown";
         const roleRaw = cols.role >= 0 ? stripMarkdown(cells[cols.role] || "") : "";
         const surfaceRaw = cols.surface >= 0
@@ -489,7 +568,7 @@
           return;
         }
         // Skip "Before YYYY-MM-DD / Unknown / Unknown" rows if Origins is included and covers the same span
-        if (opts.includeOrigins && entry.source === "history" && /^unknown$/i.test(builderRaw) && /^before\b/i.test(dateRaw)) {
+        if (opts.includeOrigins && hasOrigins && entry.source === "history" && /^unknown$/i.test(builderRaw) && /^before\b/i.test(dateRaw)) {
           return;
         }
 
@@ -501,7 +580,7 @@
         const lane = normalizeBuilder(builderRaw);
         const kind = classifyRole(roleRaw, contribRaw);
         const roleLabel = roleRaw || (kind === "approved" ? "approved" : kind === "reviewed" ? "reviewed" : "built");
-        const milestone = detectMilestone(contribRaw, roleLabel);
+        const milestone = detectMilestone(contribRaw, kind, evidenceRaw);
 
         rawEvents.push({
           source: entry.source,
@@ -528,22 +607,10 @@
     const hasDates = rawEvents.filter((e) => e.ms != null).length >= 2;
     const events = rawEvents.slice();
     if (hasDates) {
-      const sortKeys = new Map();
-      events.forEach((ev, idx) => {
-        if (ev.ms != null) {
-          sortKeys.set(ev, ev.ms);
-        } else {
-          const prev = events.slice(0, idx).reverse().find((p) => p.ms != null);
-          const next = events.slice(idx + 1).find((n) => n.ms != null);
-          if (prev && next) sortKeys.set(ev, (prev.ms + next.ms) / 2);
-          else if (prev) sortKeys.set(ev, prev.ms + 1);
-          else if (next) sortKeys.set(ev, next.ms - 1);
-          else sortKeys.set(ev, 0);
-        }
-      });
+      const sortKeys = eventTimes(events, 1);
       events.sort((a, b) => {
-        const ka = sortKeys.get(a);
-        const kb = sortKeys.get(b);
+        const ka = sortKeys[a.order];
+        const kb = sortKeys[b.order];
         if (ka !== kb) return ka - kb;
         if (a.source !== b.source) return a.source === "origins" ? -1 : 1;
         return a.order - b.order;
@@ -583,17 +650,16 @@
     }
 
     // Check for leftover template placeholders outside fenced/inline code
-    const strippedForLint = String(markdown || "")
-      .replace(/```[\s\S]*?```/g, "")
-      .replace(/`[^`]*`/g, "");
-    const placeholderMatches = strippedForLint.match(/\{(?:project name|tool, or Unknown|YYYY-MM-DD|the accountable human|Two to four sentences|What was inspected|first date|latest date|timezone|name|surface|phase, scope)[^}]*\}/gi);
+    const noFences = sections.map((s) => s.heading + "\n" + s.lines.join("\n")).join("\n");
+    const strippedForLint = noFences.replace(/`[^`]*`/g, "");
+    const placeholderMatches = strippedForLint.match(/\{(?:project name|tool, or Unknown|YYYY-MM-DD|the accountable human|Two to four sentences|What was inspected|first date|latest date|timezone|name|surface|phase, scope)[^{}]*\}/i);
     if (placeholderMatches && placeholderMatches.length > 0) {
       checks.push(`Leftover template placeholder found (${placeholderMatches[0]}).`);
     }
 
     // Check for accidental local filesystem paths exposing a username (including inline code spans)
-    const noFences = String(markdown || "").replace(/```[\s\S]*?```/g, "");
-    const pathMatch = noFences.match(/(?:\/Users\/|\/home\/|[A-Z]:\\Users\\)([A-Za-z0-9._-]+)/);
+    const withoutUrls = noFences.replace(/https?:\/\/[^\s<>"'`]+/gi, "");
+    const pathMatch = withoutUrls.match(/(?:\/Users\/|\/home\/|[A-Z]:\\Users\\)([A-Za-z0-9._-]+)/);
     if (pathMatch && !/^(\.\.\.|<[^>]+>|username|yourname|user|name)$/i.test(pathMatch[1])) {
       checks.push(`Possible local path with a username found ("${pathMatch[0]}"). Strip personal paths before publishing.`);
     }
@@ -707,19 +773,26 @@
       }
     }
 
+    // In chronological order, spacing adjacent marks also separates every
+    // other pair in that lane. Reuse these pairs for interactive hit areas.
+    const lastInLane = new Map();
+    const neighbors = [];
+    for (const point of coords) {
+      const prev = lastInLane.get(point.laneIdx);
+      if (prev) neighbors.push([prev, point]);
+      lastInLane.set(point.laneIdx, point);
+    }
+
     // Iterative relaxation for same-lane minimum clearance
     for (let iter = 0; iter < 40; iter++) {
       let moved = false;
-      for (let i = 0; i < n; i++) {
-        for (let j = i + 1; j < n; j++) {
-          if (coords[i].laneIdx !== coords[j].laneIdx) continue;
-          const dx = coords[j].x - coords[i].x;
-          if (dx < minGap) {
-            const push = (minGap - dx) / 2;
-            coords[i].x -= push;
-            coords[j].x += push;
-            moved = true;
-          }
+      for (const [a, b] of neighbors) {
+        const dx = b.x - a.x;
+        if (dx < minGap) {
+          const push = (minGap - dx) / 2;
+          a.x -= push;
+          b.x += push;
+          moved = true;
         }
       }
       // Re-enforce left-to-right monotonic order lightly
@@ -747,6 +820,12 @@
       for (const c of coords) {
         c.x = xMin + ((c.x - lo) / span) * targetSpan;
       }
+    }
+    // Other lanes are 44 units away, beyond the maximum hit diameter of 30.
+    for (const [a, b] of neighbors) {
+      const gap = Math.abs(b.x - a.x);
+      a.nearest = Math.min(a.nearest, gap);
+      b.nearest = Math.min(b.nearest, gap);
     }
     return coords;
   }
@@ -801,7 +880,7 @@
     const width = opts.width;
 
     // Estimate left label column width from longest lane label
-    const maxLabelChars = Math.max(10, ...lanes.map((l) => l.length));
+    const maxLabelChars = lanes.reduce((max, lane) => Math.max(max, lane.length), 10);
     const labelWidth = Math.min(220, Math.max(136, Math.round(maxLabelChars * 8.2) + 24));
     const xAxisStart = labelWidth + 10;
     const xAxisEnd = width - 36;
@@ -826,31 +905,19 @@
     const useTimeScale = opts.spacing === "time" && dated.length >= 2 && maxMs > minMs;
 
     // Compute initial X positions
+    const laneIndices = new Map(lanes.map((lane, i) => [lane, i]));
+    const times = useTimeScale ? eventTimes(events, 0) : null;
     const coords = events.map((ev, i) => {
       let x;
       if (useTimeScale) {
-        let ms = ev.ms;
-        if (ms == null) {
-          // Interpolate between neighbors
-          const prev = events.slice(0, i).reverse().find((p) => p.ms != null);
-          const next = events.slice(i + 1).find((p) => p.ms != null);
-          if (prev && next) ms = (prev.ms + next.ms) / 2;
-          else if (prev) ms = prev.ms;
-          else if (next) ms = next.ms;
-          else ms = minMs;
-        }
-        x = xPlotStart + ((ms - minMs) / (maxMs - minMs)) * (xPlotEnd - xPlotStart);
+        x = xPlotStart + ((times[i] - minMs) / (maxMs - minMs)) * (xPlotEnd - xPlotStart);
       } else {
         x = events.length === 1
           ? (xPlotStart + xPlotEnd) / 2
           : xPlotStart + (i / (events.length - 1)) * (xPlotEnd - xPlotStart);
       }
-      return {
-        ev,
-        x,
-        laneIdx: lanes.indexOf(ev.lane),
-        y: laneY(lanes.indexOf(ev.lane)),
-      };
+      const laneIdx = laneIndices.get(ev.lane);
+      return { ev, x, laneIdx, y: laneY(laneIdx), nearest: Infinity };
     });
 
     // Prevent overlapping circles on the same lane
@@ -865,6 +932,7 @@
         new Date(minMs).getUTCFullYear() !== new Date(maxMs).getUTCFullYear();
       const formatEvenLabel = (ev) => {
         if (ev.ms != null && !ev.isBefore) {
+          if (ev.approximate && monthOnly.test(ev.dateRaw)) return ev.dateRaw;
           return formatTickDate(ev.ms, 30, crossesYear);
         }
         return ev.dateRaw.replace(/,\s*\d{1,2}:\d{2}.*$/, "").replace(/^Before\s+/i, "≤ ");
@@ -887,19 +955,23 @@
       }
     }
 
-    // Milestones (deduplicated so labels at top never overlap)
+    // Prefer the latest version in a cluster, but keep the launch label.
     const milestones = [];
     if (opts.showMilestones) {
       const seenLabels = new Set();
-      for (const c of coords) {
+      for (let i = coords.length - 1; i >= 0; i--) {
+        const c = coords[i];
         const label = c.ev.milestone;
         if (!label || seenLabels.has(label.toLowerCase())) continue;
-        if (milestones.length > 0 && Math.abs(c.x - milestones[milestones.length - 1].x) < 62) {
-          continue;
+        const last = milestones[milestones.length - 1];
+        if (last && Math.abs(c.x - last.x) < 62) {
+          if (label !== "Launch") continue;
+          milestones.pop();
         }
         seenLabels.add(label.toLowerCase());
         milestones.push({ x: c.x, label });
       }
+      milestones.reverse();
     }
 
     const chartTitle = opts.title || `How ${parsed.project} was made`;
@@ -940,8 +1012,10 @@
     // Swimlanes
     lanes.forEach((lane, idx) => {
       const y = laneY(idx);
+      const chars = Array.from(lane);
+      const label = chars.length > 24 ? chars.slice(0, 23).join("") + "…" : lane;
       out.push(`<line class="tl-lane" x1="${xAxisStart}" y1="${y}" x2="${xAxisEnd}" y2="${y}"/>`);
-      out.push(`<text class="tl-label" x="${xAxisStart - 10}" y="${(y + 4.5).toFixed(1)}" text-anchor="end">${escapeXml(lane)}</text>`);
+      out.push(`<text class="tl-label" x="${xAxisStart - 10}" y="${(y + 4.5).toFixed(1)}" text-anchor="end">${escapeXml(label)}</text>`);
     });
 
     // Axis & ticks
@@ -991,13 +1065,7 @@
         out.push(`<g><title>${escapeXml(summary)}</title>${mark}</g>`);
       } else {
         // Compute safe invisible hit radius so it never covers a neighbor
-        let nearest = 999;
-        for (let j = 0; j < coords.length; j++) {
-          if (i === j) continue;
-          const dist = Math.hypot(x - coords[j].x, y - coords[j].y);
-          if (dist < nearest) nearest = dist;
-        }
-        const hitR = Math.min(15, Math.max(7.5, nearest / 2 - 0.5)).toFixed(1);
+        const hitR = Math.min(15, Math.max(7.5, c.nearest / 2 - 0.5)).toFixed(1);
         out.push(
           `<g class="pt" tabindex="0" role="img" aria-label="${escapeXml(summary)}" ` +
           `data-when="${escapeXml(ev.dateRaw)}" data-who="${escapeXml(ev.builderRaw)}" ` +
@@ -1029,6 +1097,8 @@
     CURRENT_VERSION,
     MIN_COMPAT_VERSION,
     compareVersions,
+    parseRepoSlug,
+    embedAlt,
     parseColophon,
     renderTimelineSVG,
     normalizeBuilder,
