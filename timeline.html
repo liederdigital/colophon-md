@@ -417,10 +417,10 @@ footer p { max-width: var(--prose); margin: 0 0 0.5rem; }
   </div>
 </footer>
 
-<script src="timeline.js"></script>
+<script src="timeline.js?v=2"></script>
 <script>
 (() => {
-  const { CURRENT_VERSION, MIN_COMPAT_VERSION, compareVersions, parseColophon, renderTimelineSVG } = window.ColophonTimeline;
+  const { CURRENT_VERSION, MIN_COMPAT_VERSION, compareVersions, parseRepoSlug, embedAlt, parseColophon, renderTimelineSVG } = window.ColophonTimeline;
 
   const repoForm = document.getElementById("repo-form");
   const repoInput = document.getElementById("repo-input");
@@ -493,7 +493,7 @@ footer p { max-width: var(--prose); margin: 0 0 0.5rem; }
       return;
     }
     const pageUrl = `https://colophon.md/timeline?repo=${currentRepoSlug}`;
-    const alt = `Timeline of how ${currentParsed.project} was made`;
+    const alt = embedAlt(currentParsed.project, embedFormat);
 
     if (embedFormat === "picture") {
       const darkQs = new URLSearchParams();
@@ -515,12 +515,11 @@ footer p { max-width: var(--prose); margin: 0 0 0.5rem; }
       const darkUrl = `${base}?${darkQs.toString()}`.replace(/&/g, "&amp;");
       const lightStr = lightQs.toString();
       const lightUrl = (lightStr ? `${base}?${lightStr}` : base).replace(/&/g, "&amp;");
-      const safeAlt = alt.replace(/"/g, "&quot;");
       liveEmbedCode.textContent =
         `<a href="${pageUrl}"><picture>` +
         `<source media="(prefers-color-scheme: dark)" srcset="${darkUrl}">` +
         `<source media="(prefers-color-scheme: light)" srcset="${lightUrl}">` +
-        `<img alt="${safeAlt}" src="${lightUrl}">` +
+        `<img alt="${alt}" src="${lightUrl}">` +
         `</picture></a>`;
     } else {
       const qs = new URLSearchParams();
@@ -734,15 +733,6 @@ footer p { max-width: var(--prose); margin: 0 0 0.5rem; }
     updateLiveEmbed();
   }
 
-  function parseRepoSlug(input) {
-    const s = input.trim().replace(/\.git$/i, "").replace(/\/+$/, "");
-    const urlMatch = s.match(/github\.com\/([^/\s]+)\/([^/\s]+)/i);
-    if (urlMatch) return `${urlMatch[1]}/${urlMatch[2]}`;
-    const slugMatch = s.match(/^([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)$/);
-    if (slugMatch) return `${slugMatch[1]}/${slugMatch[2]}`;
-    return null;
-  }
-
   async function loadFromGitHub(rawInput) {
     const slug = parseRepoSlug(rawInput);
     if (!slug) {
@@ -872,7 +862,7 @@ footer p { max-width: var(--prose); margin: 0 0 0.5rem; }
 
   btnCopyMd.addEventListener("click", async () => {
     if (!currentParsed) return;
-    const alt = `Timeline of how ${currentParsed.project} was made`;
+    const alt = embedAlt(currentParsed.project, "md");
     const md = `![${alt}](colophon-timeline.svg)`;
     try {
       await writeClipboard(md);
