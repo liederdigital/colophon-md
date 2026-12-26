@@ -836,7 +836,7 @@
       ink: "#1C2230",
       muted: "#545B69",
       rule: "#CBCEC6",
-      gilt: "#9C762B",
+      gilt: "#806020",
       built: "#23443D",
       dotStroke: "#F2F3EF",
     },
@@ -854,7 +854,7 @@
       ink: "#1C2230",
       muted: "#545B69",
       rule: "#CBCEC6",
-      gilt: "#9C762B",
+      gilt: "#806020",
       built: "#23443D",
       dotStroke: "#F2F3EF",
     },
@@ -980,7 +980,7 @@
     const out = [];
     if (opts.standalone) {
       out.push(
-        `<svg class="timeline" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="group" aria-labelledby="ct-title ct-desc">`
+        `<svg class="timeline" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="group" aria-labelledby="ct-title" aria-describedby="ct-desc">`
       );
       out.push(`<title id="ct-title">${escapeXml(chartTitle)}</title>`);
       out.push(`<desc id="ct-desc">${escapeXml(descText)}</desc>`);
@@ -993,7 +993,7 @@
       out.push(`  .tl-month, .leg { fill: ${palette.muted}; font: 400 12.5px "IBM Plex Sans", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }`);
       out.push(`  .tl-release { stroke: ${palette.gilt}; stroke-width: 1.5; stroke-dasharray: 3 4; }`);
       out.push(`  .tl-release-label { fill: ${palette.gilt}; font: 500 12.5px "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; }`);
-      out.push(`  .tl-path { fill: none; stroke: ${palette.muted}; stroke-width: 2; stroke-linejoin: round; opacity: .5; }`);
+      out.push(`  .tl-path { fill: none; stroke: ${palette.muted}; stroke-width: 2; stroke-linejoin: round; opacity: .8; }`);
       out.push(`  .tl-built { fill: ${palette.built}; stroke: ${palette.dotStroke}; stroke-width: 2.5; }`);
       out.push(`  .tl-reviewed { fill: ${palette.bg === "none" ? "#F2F3EF" : palette.bg}; stroke: ${palette.gilt}; stroke-width: 3; }`);
       out.push(`  .tl-approved { fill: ${palette.ink}; stroke: ${palette.dotStroke}; stroke-width: 2.5; }`);
@@ -1001,7 +1001,10 @@
       if (palette.bg !== "none") {
         out.push(`<rect class="bg" width="${width}" height="${height}" rx="6"/>`);
       }
-      out.push(`<text class="title" x="24" y="40">${escapeXml(chartTitle)}</text>`);
+      const titleChars = Array.from(chartTitle);
+      const maxChars = Math.floor((width - 48) / 14);
+      const visibleTitle = titleChars.length > maxChars ? titleChars.slice(0, maxChars - 1).join("") + "…" : chartTitle;
+      out.push(`<text class="title" x="24" y="40">${escapeXml(visibleTitle)}</text>`);
     } else {
       out.push(
         `<svg class="timeline" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" role="group" aria-label="${escapeXml(chartTitle)}" aria-describedby="gen-desc">`
@@ -1062,7 +1065,7 @@
       }
 
       if (opts.standalone) {
-        out.push(`<g><title>${escapeXml(summary)}</title>${mark}</g>`);
+        out.push(`<g role="img"><title>${escapeXml(summary)}</title>${mark}</g>`);
       } else {
         // Compute safe invisible hit radius so it never covers a neighbor
         const hitR = Math.min(15, Math.max(7.5, c.nearest / 2 - 0.5)).toFixed(1);

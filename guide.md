@@ -173,7 +173,8 @@ timeline just above `## Snapshot` in `COLOPHON.md` (and optionally in
 
 For **private** repositories, never use the live `/svg/` URL. Generate a static
 `colophon-timeline.svg` locally in your browser at https://colophon.md/timeline
-(nothing is sent to a server) and commit that file instead.
+and commit that file instead. Pasted Markdown and local file contents stay
+in the browser. Loading a public repository requests its file from GitHub.
 
 ## Scope and boundaries
 
