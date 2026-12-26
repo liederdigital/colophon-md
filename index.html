@@ -5,13 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XW1KC5YTVS"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-XW1KC5YTVS');
-</script>
+<script defer src="site.js"></script>
+<link rel="stylesheet" href="site.css">
 <title>COLOPHON.md</title>
 <meta name="description" content="A credits file for AI-built code: an open convention for recording which AI tools and models built a project, when, where they ran, and who directed the work.">
 <meta property="og:title" content="COLOPHON.md">
@@ -50,8 +45,8 @@
   --rule: #CBCEC6;
   --cloth: #23443D;
   --cloth-ink: #E8EAE3;
-  --cloth-muted: #9DB3AC;
-  --gilt: #9C762B;
+  --cloth-muted: #B6CAC4;
+  --gilt: #806020;
   --gilt-on-cloth: #D8B865;
   --dot-built: #23443D;
 
@@ -73,7 +68,7 @@
     --rule: #323741;
     --cloth: #1F3C36;
     --cloth-ink: #E8EAE3;
-    --cloth-muted: #93AAA3;
+    --cloth-muted: #ACC4BD;
     --gilt: #C9A95E;
     --gilt-on-cloth: #D8B865;
     --dot-built: #6FA796;
@@ -81,7 +76,7 @@
 }
 :root[data-theme="dark"] {
   --paper: #15181D; --page: #1C2027; --ink: #E6E5DE; --muted: #A3A8B2; --rule: #323741;
-  --cloth: #1F3C36; --cloth-ink: #E8EAE3; --cloth-muted: #93AAA3; --gilt: #C9A95E; --gilt-on-cloth: #D8B865; --dot-built: #6FA796;
+  --cloth: #1F3C36; --cloth-ink: #E8EAE3; --cloth-muted: #ACC4BD; --gilt: #C9A95E; --gilt-on-cloth: #D8B865; --dot-built: #6FA796;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -95,7 +90,6 @@ body {
 }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
 a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
 code { font-family: var(--mono); font-size: 0.9em; }
 
 .wrap { max-width: var(--wide); margin-inline: auto; padding-inline: var(--gutter); }
@@ -129,7 +123,7 @@ code { font-family: var(--mono); font-size: 0.9em; }
   text-decoration: none; cursor: pointer;
 }
 .btn:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); }
-.btn-primary { background: var(--cloth); border-color: var(--cloth); color: var(--cloth-ink); }
+.btn-primary { background: var(--cloth); border-color: var(--muted); color: var(--cloth-ink); }
 .btn-primary:hover { background: color-mix(in srgb, var(--cloth) 88%, #000); }
 .btn-text { border-color: transparent; padding-left: 0.4rem; padding-right: 0.4rem; text-decoration: underline; text-underline-offset: 0.18em; }
 .btn-text:hover { background: transparent; text-decoration-thickness: 2px; }
@@ -242,37 +236,17 @@ p { margin: 0 0 1rem; }
 .gallery .chart-scroll { margin: 0.75rem 0 0.5rem; max-width: none; }
 .slide-caption > p:first-child { margin-top: 0.25rem; }
 .tl-panel { fill: var(--muted); font: italic 400 12.5px var(--sans); }
-.pt { cursor: pointer; outline: none; }
-.pt:focus-visible .tl-built, .pt:focus-visible .tl-reviewed, .pt:focus-visible .tl-approved,
-.pt.is-active .tl-built, .pt.is-active .tl-reviewed, .pt.is-active .tl-approved { stroke: var(--ink); stroke-width: 3; }
-.tl-tip { position: absolute; z-index: 5; width: max-content; max-width: 17rem; padding: 0.6rem 0.75rem; border-radius: 4px; background: var(--ink); color: var(--paper); font: 400 0.875rem/1.45 var(--sans); pointer-events: none; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18); }
-.tl-tip .tip-when { display: block; font-size: 0.8125rem; opacity: 0.72; }
-.tl-tip .tip-who { display: block; font-weight: 600; }
-.tl-tip .tip-model { display: block; margin-top: 0.3rem; font-family: var(--mono); font-size: 0.8125rem; }
-.tl-tip .tip-where { display: block; font-size: 0.8125rem; opacity: 0.72; }
 /* gallery:end */
 /* Example timeline */
 .chart-scroll { overflow-x: auto; margin: 1.75rem 0 0.75rem; max-width: 62rem; }
-.timeline { display: block; width: 100%; min-width: 46rem; height: auto; }
-.tl-lane { stroke: var(--rule); stroke-width: 1; }
-.tl-label { fill: var(--ink); font: 500 13.5px var(--sans); }
-.tl-axis-line { stroke: var(--rule); }
-.tl-tick { stroke: var(--muted); }
-.tl-month { fill: var(--muted); font: 400 12.5px var(--sans); }
-.tl-release { stroke: var(--gilt); stroke-width: 1.5; stroke-dasharray: 3 4; }
-.tl-release-label { fill: var(--gilt); font: 500 13px var(--mono); }
-.tl-path { fill: none; stroke: var(--muted); stroke-width: 2; stroke-linejoin: round; opacity: 0.55; }
-.tl-built { fill: var(--dot-built); stroke: var(--paper); stroke-width: 2.5; }
-.tl-reviewed { fill: var(--paper); stroke: var(--gilt); stroke-width: 3; }
-.tl-approved { fill: var(--ink); stroke: var(--paper); stroke-width: 2.5; }
-.tl-note { fill: var(--ink); font: italic 400 14px var(--serif); paint-order: stroke; stroke: var(--paper); stroke-width: 6px; stroke-linejoin: round; }
+.timeline { display: block; width: 100%; min-width: 60rem; height: auto; }
 .tl-legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 0 0 1.5rem; padding: 0; list-style: none; color: var(--muted); font-size: 0.9375rem; }
 .tl-legend li { display: inline-flex; align-items: center; gap: 0.5rem; }
 .tl-legend .tl-built, .tl-legend .tl-approved { stroke-width: 0; }
 .scroll-hint { display: none; margin: 1.25rem 0 -1rem; color: var(--muted); font-size: 0.875rem; }
-@media (max-width: 760px) { .scroll-hint { display: block; } }
+@media (max-width: 1024px) { .scroll-hint { display: block; } }
 details.rows { margin-top: 1.25rem; border-top: 1px solid var(--rule); }
-details.rows .table-scroll { margin-top: 0.25rem; }
+details.rows .table-scroll { margin: 0.25rem 4px 4px; }
 
 .table-scroll.wide table { min-width: 46rem; font-size: 0.9375rem; }
 table { border-collapse: collapse; width: 100%; min-width: 32rem; font-size: 0.9875rem; }
@@ -305,6 +279,7 @@ footer p { max-width: var(--prose); margin: 0 0 0.5rem; }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to main content</a>
 
 <header class="wrap masthead">
   <h1>COLOPHON<span class="ext">.md</span></h1>
@@ -319,6 +294,7 @@ footer p { max-width: var(--prose); margin: 0 0 0.5rem; }
   <noscript><p>To copy the instructions, open <a href="instructions.md">instructions.md</a>.</p></noscript>
 </header>
 
+<main id="main">
 <div class="wrap pair">
   <figure>
     <div class="leaf">
@@ -331,7 +307,7 @@ footer p { max-width: var(--prose); margin: 0 0 0.5rem; }
   <figure>
     <div class="cloth">
       <span class="label">Colophon.md</span>
-<pre tabindex="0" aria-label="Excerpt from this site's COLOPHON.md"><span class="md-h"># Colophon</span>
+<pre tabindex="0" role="region" aria-label="Snapshot of this site at launch"><span class="md-h"># Colophon</span>
 
 <span class="md-h">## Snapshot</span>
 
@@ -346,11 +322,10 @@ footer p { max-width: var(--prose); margin: 0 0 0.5rem; }
 <span class="md-p">|</span> Human owner     <span class="md-p">|</span> Ron Stauffer: concept, approval            <span class="md-p">|</span>
 <span class="md-p">|</span> Era             <span class="md-p">|</span> 2026-10-30 (America/Denver)                <span class="md-p">|</span></pre>
     </div>
-    <figcaption>The same facts, kept as a file at the root of the repository.</figcaption>
+    <figcaption>The launch details in today’s v1.3 format, abridged.</figcaption>
   </figure>
 </div>
 
-<main>
   <section class="band" aria-labelledby="why">
     <div class="prose">
       <h2 id="why">Why keep one</h2>
@@ -365,14 +340,14 @@ footer p { max-width: var(--prose); margin: 0 0 0.5rem; }
   <section class="band" aria-labelledby="example">
     <div class="prose">
       <h2 id="example">What it looks like</h2>
-      <p>Two timelines: this website’s real history, and a made-up web app nine months in. Each row is a tool or a person, each mark is a piece of work, and the line is the project, handed from tool to tool. Hover over a mark, or tap it, to see the model. <a href="timeline.html">Generate one from your own COLOPHON.md</a>.</p>
+      <p>Two timelines: this website’s real history, and a fictional web app from February to September. Each row is a tool or a person, each mark is a piece of work, and the line is the project, handed from tool to tool. Hover, tap, or focus a mark to see the model. Press Escape to close the details. <a href="timeline.html">Generate one from your own COLOPHON.md</a>.</p>
     </div>
     <div class="gallery" id="gallery" role="region" aria-roledescription="carousel" aria-label="Example timelines">
       <div class="gallery-bar">
-        <h3 class="slide-title" id="slide-title">How this website was made</h3>
+        <h3 class="slide-title" id="slide-title" aria-live="polite">How this website was made</h3>
         <div class="gallery-nav">
           <button type="button" class="nav-btn" id="slide-prev" aria-label="Previous timeline"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 4 L6 9 L11 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <span class="slide-count" id="slide-count" aria-live="polite">1 of 2</span>
+          <span class="slide-count" id="slide-count">1 of 2</span>
           <button type="button" class="nav-btn" id="slide-next" aria-label="Next timeline"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 4 L12 9 L7 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
       </div>
@@ -382,11 +357,12 @@ footer p { max-width: var(--prose); margin: 0 0 0.5rem; }
         <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path class="tl-approved" d="M9 1.5 L16.5 9 L9 16.5 L1.5 9 Z"/></svg>Approved, deployed, or proposed</li>
         <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><line class="tl-release" x1="9" y1="1" x2="9" y2="17"/></svg>Release or milestone</li>
       </ul>
-      <p class="scroll-hint">Swipe sideways to see the whole timeline.</p>
+      <p class="scroll-hint">Scroll sideways to see the whole timeline.</p>
       <div class="slide" data-title="How this website was made" role="group" aria-roledescription="slide" aria-label="1 of 2">
-        <div class="chart-scroll">
+        <a class="skip" href="#launch-rows">Skip timeline marks</a>
+        <div class="chart-scroll" tabindex="0" role="region" aria-label="Scrollable timeline">
 <svg class="timeline" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 318" role="group" aria-label="How this website was made, September 28 to October 30, 2026" aria-describedby="rt-desc">
-<desc id="rt-desc">One row each for a Grok bot, Claude, Codex, Cursor, and Ron Stauffer. Ron proposes the idea in a Grok bot chat on September 28; the Grok bot writes the first file on September 30; Claude, Codex, and Cursor write more; Codex turns them into a skill on October 15. On launch day, October 30, shown hour by hour, Claude builds the site, Codex and the Grok bot research and review it, and Ron approves it. Each mark is listed with its model in this site’s COLOPHON.md.</desc>
+<desc id="rt-desc">One row each for a Grok bot, Claude, Codex, Cursor, and Ron Stauffer. Ron proposes the idea in a Grok bot chat on September 28; the Grok bot writes the first file on September 30; Claude, Codex, and Cursor write more; Codex turns them into a skill on October 15. On launch day, October 30, shown hour by hour, Claude builds the site, Codex and the Grok bot research and review it, and Ron approves it. Times are Mountain Time. Each mark includes the model if known.</desc>
 <line class="tl-lane" x1="164" y1="66" x2="556" y2="66"/>
 <line class="tl-lane" x1="594" y1="66" x2="948" y2="66"/>
 <text class="tl-label" x="154" y="70.5" text-anchor="end">Grok bot</text>
@@ -454,14 +430,19 @@ footer p { max-width: var(--prose); margin: 0 0 0.5rem; }
 <g class="pt" tabindex="0" role="img" aria-label="Oct 30, about 10:50 PM. Claude, built. Applied the final polish. Model: Claude Opus 5.5 (configured). Claude app, cloud workspace." data-when="Oct 30, about 10:50 PM" data-who="Claude" data-role="built" data-what="Applied the final polish" data-model="Claude Opus 5.5 (configured)" data-where="Claude app, cloud workspace"><circle class="tl-built" cx="930.7" cy="110" r="7"/><circle cx="930.7" cy="110" r="10.9" fill="transparent"/></g>
 </svg>
         </div>
+        <details class="rows" id="event-list" hidden>
+          <summary id="launch-rows">Read the launch timeline as text</summary>
+          <ol></ol>
+        </details>
         <div class="prose slide-caption">
-          <p>From Ron’s first message on September 28 to launch on October 30: five builders and more than two dozen hand-offs, with launch day zoomed in by the hour. Every mark comes from a commit, a saved chat, or Ron’s own word, and the gaps honestly say Unknown. The full record is in this site’s <a href="https://github.com/liederdigital/colophon-md/blob/main/COLOPHON.md">COLOPHON.md</a>.</p>
+          <p>From Ron’s first message on September 28 to launch on October 30: five builders and 24 events, with launch day shown by the hour in Mountain Time. Every mark comes from a commit, a saved chat, or Ron’s own word, and the gaps honestly say Unknown. The full record is in this site’s <a href="https://github.com/liederdigital/colophon-md/blob/main/COLOPHON.md">COLOPHON.md</a>.</p>
         </div>
       </div>
-      <div class="slide" data-title="A made-up example: one web app, nine months in" role="group" aria-roledescription="slide" aria-label="2 of 2" hidden>
-        <div class="chart-scroll">
-<svg class="timeline" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 346" role="group" aria-label="A made-up example: one web app, nine months in" aria-describedby="ft-desc">
-<desc id="ft-desc">One row per AI tool or person, from February to October. Google Antigravity builds the first version, Claude Code builds billing, Codex reviews it, you release v1.0, a Grok bot and GitHub Copilot make small changes, a collaborator builds sign-up with Codex, Claude Code reviews it, and on August 28 Claude Code builds checkout on Sonnet 5.5 instead of Opus 5.5 before v1.3. Every event is also listed in the table below.</desc>
+      <div class="slide" data-title="A sample web app from February to September" role="group" aria-roledescription="slide" aria-label="2 of 2" hidden>
+        <a class="skip" href="#sample-rows">Skip timeline marks</a>
+        <div class="chart-scroll" tabindex="0" role="region" aria-label="Scrollable timeline">
+<svg class="timeline" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 346" role="group" aria-label="A sample web app from February to September" aria-describedby="ft-desc">
+<desc id="ft-desc">One row per AI tool or person, from February to September 2026. Google Antigravity builds the first version, Claude Code builds billing, Codex reviews it, you release v1.0, a Grok bot and GitHub Copilot make small changes, a collaborator builds sign-up with Codex, Claude Code reviews it, and on August 28 Claude Code builds checkout on Sonnet 5.5 instead of Opus 5.5 before v1.3. Every event is also listed in the table below.</desc>
 <line class="tl-lane" x1="164" y1="66" x2="935" y2="66"/>
 <text class="tl-label" x="154" y="70.5" text-anchor="end">Google Antigravity</text>
 <line class="tl-lane" x1="164" y1="110" x2="935" y2="110"/>
@@ -493,7 +474,7 @@ footer p { max-width: var(--prose); margin: 0 0 0.5rem; }
 <text class="tl-release-label" x="695.8" y="32" text-anchor="middle">v1.2</text>
 <line class="tl-release" x1="841.1" y1="42" x2="841.1" y2="306"/>
 <text class="tl-release-label" x="841.1" y="32" text-anchor="middle">v1.3</text>
-<text class="tl-note" x="801.8" y="94" text-anchor="middle">Aug 28: switched to Sonnet 5.5</text>
+<text class="tl-note" paint-order="stroke" x="801.8" y="94" text-anchor="middle">Aug 28: switched to Sonnet 5.5</text>
 <g class="pt" tabindex="0" role="img" aria-label="Feb 3. Google Antigravity, built. First version. Model: Gemini 4 Argon (shown by the tool). Mac app." data-when="Feb 3" data-who="Google Antigravity" data-role="built" data-what="First version" data-model="Gemini 4 Argon (shown by the tool)" data-where="Mac app"><circle class="tl-built" cx="178.1" cy="66" r="8.5"/><circle cx="178.1" cy="66" r="15" fill="transparent"/></g>
 <g class="pt" tabindex="0" role="img" aria-label="Feb 24. Google Antigravity, built. Accounts. Model: Gemini 4 Argon (shown by the tool). Mac app." data-when="Feb 24" data-who="Google Antigravity" data-role="built" data-what="Accounts" data-model="Gemini 4 Argon (shown by the tool)" data-where="Mac app"><circle class="tl-built" cx="241.6" cy="66" r="8.5"/><circle cx="241.6" cy="66" r="15" fill="transparent"/></g>
 <g class="pt" tabindex="0" role="img" aria-label="Mar 10. Claude Code, built. Billing. Model: Opus 5.5 (from its commit trailer). Terminal on a MacBook Pro." data-when="Mar 10" data-who="Claude Code" data-role="built" data-what="Billing" data-model="Opus 5.5 (from its commit trailer)" data-where="Terminal on a MacBook Pro"><circle class="tl-built" cx="284.0" cy="110" r="8.5"/><circle cx="284.0" cy="110" r="15" fill="transparent"/></g>
@@ -513,32 +494,32 @@ footer p { max-width: var(--prose); margin: 0 0 0.5rem; }
         <div class="prose slide-caption">
           <p>When a checkout bug turns up in v1.3, git bisect finds the commit—and the colophon adds the missing context: on August 28, Claude Code built checkout on Sonnet 5.5 instead of Opus 5.5. The Unknowns are honest gaps, because those tools didn’t show which model they used.</p>
           <details class="rows">
-            <summary>Show the same history as rows in COLOPHON.md</summary>
+            <summary id="sample-rows">Show the sample Builder history (UTC)</summary>
             <div class="table-scroll wide" tabindex="0" role="region" aria-label="Builder history">
               <table>
-                <thead><tr><th scope="col">Date</th><th scope="col">Builder</th><th scope="col">Role</th><th scope="col">Surface</th><th scope="col">Model / mode</th><th scope="col">Contribution</th></tr></thead>
+                <thead><tr><th scope="col">Date</th><th scope="col">Builder</th><th scope="col">Role</th><th scope="col">Surface</th><th scope="col">Model / mode</th><th scope="col">Contribution</th><th scope="col">Evidence</th></tr></thead>
                 <tbody>
-              <tr><td>Sep 10</td><td>You</td><td>Approved</td><td>github.com</td><td>Not applicable</td><td>Released v1.3</td></tr>
-              <tr><td>Aug 28</td><td>Claude Code</td><td>Built</td><td>Terminal on a MacBook Pro</td><td>Sonnet 5.5 (from its commit trailer)</td><td>Faster checkout</td></tr>
-              <tr><td>Jul 24</td><td>You</td><td>Approved</td><td>github.com</td><td>Not applicable</td><td>Released v1.2</td></tr>
-              <tr><td>Jul 18</td><td>Claude Code</td><td>Reviewed</td><td>Terminal on a MacBook Pro</td><td>Opus 5.5 (from its commit trailer)</td><td>Reviewed the sign-up pull request</td></tr>
-              <tr><td>Jul 14</td><td>A collaborator, using Codex</td><td>Built</td><td>Codex, on their laptop</td><td>GPT-6-Astra, high (shown by the tool)</td><td>New sign-up flow</td></tr>
-              <tr><td>Jun 5</td><td>You</td><td>Approved</td><td>github.com</td><td>Not applicable</td><td>Released v1.1</td></tr>
-              <tr><td>Jun 2</td><td>GitHub Copilot</td><td>Built</td><td>Chrome, on github.com</td><td>Unknown</td><td>Fixed the pricing table</td></tr>
-              <tr><td>May 14</td><td>Claude Code</td><td>Built</td><td>Terminal on a MacBook Pro</td><td>Opus 5.5 (from its commit trailer)</td><td>Sharing</td></tr>
-              <tr><td>Apr 22</td><td>Grok bot</td><td>Built</td><td>iPhone, through the GitHub command line</td><td>Unknown</td><td>Two copy changes, by voice</td></tr>
-              <tr><td>Mar 19</td><td>You</td><td>Approved</td><td>github.com</td><td>Not applicable</td><td>Released v1.0</td></tr>
-              <tr><td>Mar 14</td><td>Codex</td><td>Reviewed</td><td>Codex app on your Mac</td><td>GPT-6-Sol (shown by the tool)</td><td>Reviewed the billing pull request</td></tr>
-              <tr><td>Mar 10</td><td>Claude Code</td><td>Built</td><td>Terminal on a MacBook Pro</td><td>Opus 5.5 (from its commit trailer)</td><td>Billing</td></tr>
-              <tr><td>Feb 24</td><td>Google Antigravity</td><td>Built</td><td>Mac app</td><td>Gemini 4 Argon (shown by the tool)</td><td>Accounts</td></tr>
-              <tr><td>Feb 3</td><td>Google Antigravity</td><td>Built</td><td>Mac app</td><td>Gemini 4 Argon (shown by the tool)</td><td>First version</td></tr>
+                  <tr><td>2026-09-10</td><td>You</td><td>Approved</td><td>github.com</td><td>Not applicable</td><td>Released v1.3</td><td>Tag v1.3</td></tr>
+                  <tr><td>2026-08-28</td><td>Claude Code</td><td>Built</td><td>Terminal on a MacBook Pro</td><td>Sonnet 5.5 (from its commit trailer)</td><td>Faster checkout</td><td>PR #84</td></tr>
+                  <tr><td>2026-07-24</td><td>You</td><td>Approved</td><td>github.com</td><td>Not applicable</td><td>Released v1.2</td><td>Tag v1.2</td></tr>
+                  <tr><td>2026-07-18</td><td>Claude Code</td><td>Reviewed</td><td>Terminal on a MacBook Pro</td><td>Opus 5.5 (from its commit trailer)</td><td>Reviewed the sign-up pull request</td><td>PR #61</td></tr>
+                  <tr><td>2026-07-14</td><td>A collaborator, using Codex</td><td>Built</td><td>Codex, on their laptop</td><td>GPT-6-Astra, high (shown by the tool)</td><td>New sign-up flow</td><td>PR #61</td></tr>
+                  <tr><td>2026-06-05</td><td>You</td><td>Approved</td><td>github.com</td><td>Not applicable</td><td>Released v1.1</td><td>Tag v1.1</td></tr>
+                  <tr><td>2026-06-02</td><td>GitHub Copilot</td><td>Built</td><td>Chrome, on github.com</td><td>Unknown</td><td>Fixed the pricing table</td><td>PR #49</td></tr>
+                  <tr><td>2026-05-14</td><td>Claude Code</td><td>Built</td><td>Terminal on a MacBook Pro</td><td>Opus 5.5 (from its commit trailer)</td><td>Sharing</td><td>PR #42</td></tr>
+                  <tr><td>2026-04-22</td><td>Grok bot</td><td>Built</td><td>iPhone, through the GitHub command line</td><td>Unknown</td><td>Two copy changes, by voice</td><td>PR #31</td></tr>
+                  <tr><td>2026-03-19</td><td>You</td><td>Approved</td><td>github.com</td><td>Not applicable</td><td>Released v1.0</td><td>Tag v1.0</td></tr>
+                  <tr><td>2026-03-14</td><td>Codex</td><td>Reviewed</td><td>Codex app on your Mac</td><td>GPT-6-Sol (shown by the tool)</td><td>Reviewed the billing pull request</td><td>PR #18</td></tr>
+                  <tr><td>2026-03-10</td><td>Claude Code</td><td>Built</td><td>Terminal on a MacBook Pro</td><td>Opus 5.5 (from its commit trailer)</td><td>Billing</td><td>PR #18</td></tr>
+                  <tr><td>2026-02-24</td><td>Google Antigravity</td><td>Built</td><td>Mac app</td><td>Gemini 4 Argon (shown by the tool)</td><td>Accounts</td><td>PR #9</td></tr>
+                  <tr><td>2026-02-03</td><td>Google Antigravity</td><td>Built</td><td>Mac app</td><td>Gemini 4 Argon (shown by the tool)</td><td>First version</td><td>Initial commits</td></tr>
                 </tbody>
               </table>
             </div>
           </details>
         </div>
       </div>
-      <div class="tl-tip" id="tl-tip" role="tooltip" hidden></div>
+      <div class="tl-tip" id="tl-tip" hidden></div>
     </div>
   </section>
 
@@ -583,7 +564,7 @@ footer p { max-width: var(--prose); margin: 0 0 0.5rem; }
             <p>For a one-time setup in an agent that can read web pages, you can also send this pinned, immutable URL (once a version URL is published, it never changes):</p>
             <div class="prompt">
               <code id="prompt-text">Read https://colophon.md/v1.3/instructions.md and follow it to create or update COLOPHON.md for this repository.</code>
-              <button type="button" class="btn" id="copy-prompt">Copy</button>
+              <button type="button" class="btn" id="copy-prompt" data-action="Setup prompt" aria-label="Copy setup prompt">Copy</button>
             </div>
           </div>
         </li>
@@ -606,14 +587,21 @@ footer p { max-width: var(--prose); margin: 0 0 0.5rem; }
             <div class="prompt snippet">
               <pre id="snippet-text">## Colophon
 
-This project keeps COLOPHON.md at the root: a short, honest record of which tools and models built it, where they ran, and who directed and reviewed it.
+This project keeps COLOPHON.md at the root: a short, honest record of which
+tools and models built it, where they ran, and who directed and reviewed it.
 
-- Update COLOPHON.md in the same commit or pull request as your work, only when the tool, model, model setting, or computer changes, a new phase starts, you review another tool's work, or before a release. Most PRs leave it alone.
-- Never hold up a commit for it. Match the file's style and timezone, put new rows at the top of Builder history, and combine same-day rows per builder.
-- Write Unknown instead of guessing. Record exact model, setting, mode, and source (shown by the tool, configured, or self-reported). Never cite a commit hash that doesn't exist yet.
+- Update COLOPHON.md in the same commit or pull request as your work, only when
+  the tool, model, model setting, or computer changes, a new phase starts, you
+  review another tool's work, or before a release. Most PRs leave it alone.
+- Never hold up a commit for it. Match the file's style and timezone, put new
+  rows at the top of Builder history, and combine same-day rows per builder.
+- Write Unknown instead of guessing. Record exact model, setting, mode, and
+  source (shown by the tool, configured, or self-reported). Never cite a commit
+  hash that doesn't exist yet.
 - Keep secrets, private links, computer names, usernames, and local paths out.
-- If you can't edit COLOPHON.md, end your reply with a Colophon note (tool, model/setting + source, mode, surface, times + timezone, work done, files).</pre>
-              <button type="button" class="btn" id="copy-snippet">Copy</button>
+- If you can't edit COLOPHON.md, end your reply with a Colophon note (tool,
+  model/setting + source, mode, surface, times + timezone, work done, files).</pre>
+              <button type="button" class="btn" id="copy-snippet" data-action="AGENTS.md snippet" aria-label="Copy AGENTS.md snippet">Copy</button>
             </div>
           </div>
         </li>
@@ -627,7 +615,7 @@ This project keeps COLOPHON.md at the root: a short, honest record of which tool
       <h2 id="fits">Where it fits</h2>
       <p>COLOPHON.md sits beside the files a repository already has. Each one answers a different question.</p>
     </div>
-    <div class="table-scroll prose" tabindex="0" role="region" aria-labelledby="fits">
+    <div class="table-scroll prose" tabindex="0" role="region" aria-label="Comparison of repository files">
       <table>
         <thead><tr><th scope="col">File</th><th scope="col">What it records</th><th scope="col">Written for</th></tr></thead>
         <tbody>
@@ -646,7 +634,7 @@ This project keeps COLOPHON.md at the root: a short, honest record of which tool
       <h2 id="questions">Questions</h2>
       <details>
         <summary>Are any fields required?</summary>
-        <div><p>Only one: who directed the work, meaning the person accountable for it, even if AI did all of it. Everything else is optional. It’s plain Markdown, and the template is a starting point; leave out whatever doesn’t apply.</p></div>
+        <div><p>The <code>Directed by</code> field names the person accountable for the work, even when AI wrote all the code. Use <code>Unknown</code> if you can’t establish who directed it. Never use <code>None</code> for this field. Omit template sections that don’t apply.</p></div>
       </details>
       <details>
         <summary>Won’t this slow us down?</summary>
@@ -654,16 +642,16 @@ This project keeps COLOPHON.md at the root: a short, honest record of which tool
       </details>
       <details>
         <summary>Does the colophon update on every pull request?</summary>
-        <div><p>No. A colophon is a summary, not a log. Agents add a row only when the tool, model, model setting, or computer changes, when a new phase of work starts, when they review someone else’s work, and before each release. Most pull requests leave it untouched.</p></div>
+        <div><p>No. A colophon is a summary, not a log. Agents add a row only when the tool, model, model setting, or computer changes, when a new phase of work starts, when they review another tool’s work, or before a release. Most pull requests leave it untouched.</p></div>
       </details>
       <details>
         <summary>What if the tool can’t edit the file?</summary>
         <div>
-          <p>Some work happens where the colophon can’t be edited: a review in another tool that was told to change nothing, or a chat with no access to the repository. That tool ends its output with a short colophon note: its tool, model and setting, mode, start and finish times, and every file it touched. Whoever keeps the colophon copies the note into a row, so nobody has to go back and ask later.</p>
+          <p>Some work happens where the colophon can’t be edited: a review in another tool that was told to change nothing, or a chat with no access to the repository. That tool ends its output with a short colophon note: the tool and version, model and setting with their source, mode, surface, start and finish times with timezone, work done, and every file it created or changed. Whoever keeps the colophon copies the note into a row, so nobody has to go back and ask later.</p>
           <p>Paste this at the end of a review or chat prompt:</p>
           <div class="prompt">
             <code id="note-prompt-text">End your reply with a "## Colophon note" listing: tool and version; model, version, and reasoning setting (with source: shown by the tool, configured, or self-reported, or Unknown); mode (if any); surface; start and finish times with timezone; what you did; and every file created or changed (or None).</code>
-            <button type="button" class="btn" id="copy-note-prompt">Copy</button>
+            <button type="button" class="btn" id="copy-note-prompt" data-action="Colophon note prompt" aria-label="Copy Colophon note prompt">Copy</button>
           </div>
         </div>
       </details>
@@ -705,11 +693,11 @@ This project keeps COLOPHON.md at the root: a short, honest record of which tool
         <div>
           <p>So far, these are all our own public repositories—we’re using the convention across our own projects first. Yours could be next:</p>
           <ul>
-            <li><a href="https://github.com/liederdigital/colophon-md/blob/main/COLOPHON.md">colophon-md</a> — this convention and site (<a href="timeline.html?repo=liederdigital/colophon-md">timeline</a>)</li>
-            <li><a href="https://github.com/liederdigital/app-mechanic/blob/main/COLOPHON.md">App Mechanic</a> — macOS utility that scans installed apps and shows pending updates (<a href="timeline.html?repo=liederdigital/app-mechanic">timeline</a>)</li>
-            <li><a href="https://github.com/ronstauffer/lawsandeffect/blob/main/COLOPHON.md">Laws &amp; Effects</a> — directory of mental models, laws, and cognitive effects (<a href="timeline.html?repo=ronstauffer/lawsandeffect">timeline</a>)</li>
-            <li><a href="https://github.com/liederdigital/mr-bill/blob/main/COLOPHON.md">Mr. Bill</a> — local Node.js tool that turns bill text into Basecamp to-dos (<a href="timeline.html?repo=liederdigital/mr-bill">timeline</a>)</li>
-            <li><a href="https://github.com/ronstauffer/apple-podcasts-reporter/blob/main/COLOPHON.md">Apple Podcasts Connect Reporter</a> — patched macOS setup for Apple’s Reporter CLI (<a href="timeline.html?repo=ronstauffer/apple-podcasts-reporter">timeline</a>)</li>
+            <li><a href="https://github.com/liederdigital/colophon-md/blob/main/COLOPHON.md">colophon-md</a> — this convention and site (<a href="timeline.html?repo=liederdigital/colophon-md" aria-label="Timeline for colophon-md">timeline</a>)</li>
+            <li><a href="https://github.com/liederdigital/app-mechanic/blob/main/COLOPHON.md">App Mechanic</a> — macOS utility that scans installed apps and shows pending updates (<a href="timeline.html?repo=liederdigital/app-mechanic" aria-label="Timeline for App Mechanic">timeline</a>)</li>
+            <li><a href="https://github.com/ronstauffer/lawsandeffect/blob/main/COLOPHON.md">Laws &amp; Effects</a> — directory of mental models, laws, and cognitive effects (<a href="timeline.html?repo=ronstauffer/lawsandeffect" aria-label="Timeline for Laws &amp; Effects">timeline</a>)</li>
+            <li><a href="https://github.com/liederdigital/mr-bill/blob/main/COLOPHON.md">Mr. Bill</a> — local Node.js tool that turns bill text into Basecamp to-dos (<a href="timeline.html?repo=liederdigital/mr-bill" aria-label="Timeline for Mr. Bill">timeline</a>)</li>
+            <li><a href="https://github.com/ronstauffer/apple-podcasts-reporter/blob/main/COLOPHON.md">Apple Podcasts Connect Reporter</a> — patched macOS setup for Apple’s Reporter CLI (<a href="timeline.html?repo=ronstauffer/apple-podcasts-reporter" aria-label="Timeline for Apple Podcasts Connect Reporter">timeline</a>)</li>
           </ul>
           <p>You can also check <a href="https://github.com/search?q=path%3A**%2FCOLOPHON.md&amp;type=code">GitHub’s code search</a> (you’ll need to be signed in to GitHub). Some results are older book-style colophons that predate this convention.</p>
           <p>Using it on an outside project? <a href="https://github.com/liederdigital/colophon-md/issues/new?title=Add%20my%20project%20to%20Who%E2%80%99s%20using%20it&amp;body=Project%3A%20%0ALink%20to%20its%20COLOPHON.md%3A%20">Add your project</a>.</p>
@@ -762,178 +750,6 @@ This project keeps COLOPHON.md at the root: a short, honest record of which tool
   </div>
 </footer>
 
-<script>
-(() => {
-  const statusEl = document.getElementById("status");
-  const pinnedFile = "https://colophon.md/v1.3/instructions.md";
-  const localUrl = new URL("instructions.md", location.href);
-  const onWeb = location.protocol === "https:" || location.protocol === "http:";
-
-  const promptText = `Read ${pinnedFile} and follow it to create or update COLOPHON.md for this repository.`;
-  document.getElementById("prompt-text").textContent = promptText;
-
-  const snippetText = document.getElementById("snippet-text").textContent;
-
-  let instructions = null;
-  const loading = fetch(localUrl)
-    .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.text(); })
-    .then((t) => (instructions = t))
-    .catch(() => null);
-
-  function say(message, withLink) {
-    statusEl.textContent = message;
-    if (withLink) {
-      const a = document.createElement("a");
-      a.href = onWeb ? "instructions.md" : pinnedFile;
-      a.textContent = "Open instructions.md";
-      statusEl.append(" ", a, ".");
-    }
-  }
-
-  async function writeClipboard(text) {
-    if (navigator.clipboard && window.isSecureContext) {
-      await navigator.clipboard.writeText(text);
-      return;
-    }
-    const ta = document.createElement("textarea");
-    ta.value = text;
-    ta.setAttribute("readonly", "");
-    ta.style.position = "fixed";
-    ta.style.opacity = "0";
-    document.body.append(ta);
-    ta.select();
-    const ok = document.execCommand("copy");
-    ta.remove();
-    if (!ok) throw new Error("copy failed");
-  }
-
-  function track(name) {
-    if (typeof window.gtag === "function") window.gtag("event", name);
-  }
-
-  function confirmOn(button, label = "Copied") {
-    const original = button.dataset.label || button.textContent;
-    button.dataset.label = original;
-    button.textContent = label;
-    clearTimeout(button._reset);
-    button._reset = setTimeout(() => { button.textContent = original; }, 2200);
-  }
-
-  document.getElementById("copy-instructions").addEventListener("click", async (event) => {
-    const button = event.currentTarget;
-    const text = instructions !== null ? instructions : await loading;
-    if (!text) {
-      say("The instructions didn’t load, so nothing was copied.", true);
-      return;
-    }
-    try {
-      await writeClipboard(text);
-      confirmOn(button);
-      track("copy_instructions");
-      say("Instructions copied. Paste them into your coding agent.");
-    } catch {
-      say("Your browser blocked copying.", true);
-    }
-  });
-
-  function copyOnClick(id, text, eventName) {
-    document.getElementById(id).addEventListener("click", async (event) => {
-      const button = event.currentTarget;
-      try {
-        await writeClipboard(text);
-        confirmOn(button);
-        track(eventName);
-      } catch {
-        confirmOn(button, "Copy failed");
-        say("Your browser blocked copying. Select the text and copy it yourself.");
-      }
-    });
-  }
-  const notePromptText = document.getElementById("note-prompt-text").textContent;
-  copyOnClick("copy-prompt", promptText, "copy_prompt");
-  copyOnClick("copy-snippet", snippetText, "copy_agents_snippet");
-  copyOnClick("copy-note-prompt", notePromptText, "copy_note_prompt");
-
-  document.querySelectorAll('a[download]').forEach((link) => {
-    link.addEventListener("click", () => track("download_template"));
-  });
-})();
-</script>
-<script id="gallery-js">
-(() => {
-  const gallery = document.getElementById("gallery");
-  if (!gallery) return;
-  const slides = [...gallery.querySelectorAll(".slide")];
-  const title = document.getElementById("slide-title");
-  const count = document.getElementById("slide-count");
-  const tip = document.getElementById("tl-tip");
-  let index = 0, active = null;
-
-  function hideTip() {
-    tip.hidden = true;
-    if (active) active.classList.remove("is-active");
-    active = null;
-  }
-  function show(i) {
-    index = (i + slides.length) % slides.length;
-    slides.forEach((s, n) => { s.hidden = n !== index; });
-    title.textContent = slides[index].dataset.title;
-    count.textContent = `${index + 1} of ${slides.length}`;
-    hideTip();
-  }
-  document.getElementById("slide-prev").addEventListener("click", () => show(index - 1));
-  document.getElementById("slide-next").addEventListener("click", () => show(index + 1));
-  gallery.querySelector(".gallery-nav").addEventListener("keydown", (e) => {
-    if (e.key === "ArrowLeft") { e.preventDefault(); show(index - 1); }
-    if (e.key === "ArrowRight") { e.preventDefault(); show(index + 1); }
-  });
-
-  function line(cls, text) {
-    const span = document.createElement("span");
-    span.className = cls; span.textContent = text;
-    return span;
-  }
-  function showTip(pt) {
-    const d = pt.dataset;
-    if (active) active.classList.remove("is-active");
-    active = pt; pt.classList.add("is-active");
-    tip.replaceChildren(
-      line("tip-when", d.when),
-      line("tip-who", `${d.who} (${d.role})`),
-      line("tip-what", d.what),
-      line("tip-model", `Model: ${d.model}`)
-    );
-    if (d.where) tip.append(line("tip-where", d.where));
-    tip.hidden = false;
-    const g = gallery.getBoundingClientRect();
-    const r = (pt.firstElementChild || pt).getBoundingClientRect();
-    const w = tip.offsetWidth, h = tip.offsetHeight;
-    let left = r.left + r.width / 2 - g.left - w / 2;
-    left = Math.max(4, Math.min(left, g.width - w - 4));
-    let top = r.top - g.top - h - 10;
-    if (r.top - h - 10 < 8) top = r.bottom - g.top + 10;
-    tip.style.left = `${left}px`;
-    tip.style.top = `${top}px`;
-  }
-  let lastPointerType = "";
-  gallery.querySelectorAll(".pt").forEach((pt) => {
-    pt.addEventListener("pointerdown", (e) => { lastPointerType = e.pointerType; });
-    pt.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") showTip(pt); });
-    pt.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") hideTip(); });
-    pt.addEventListener("focus", () => { if (lastPointerType !== "touch") showTip(pt); });
-    pt.addEventListener("blur", hideTip);
-    pt.addEventListener("click", (e) => {
-      e.stopPropagation();
-      if (lastPointerType !== "mouse" && !tip.hidden && active === pt) hideTip();
-      else showTip(pt);
-    });
-  });
-  document.addEventListener("keydown", () => { lastPointerType = ""; });
-  document.addEventListener("click", (e) => { if (!tip.hidden && !e.target.closest(".pt")) hideTip(); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") hideTip(); });
-  gallery.querySelectorAll(".chart-scroll").forEach((s) => s.addEventListener("scroll", hideTip, { passive: true }));
-  window.addEventListener("resize", hideTip);
-})();
-</script>
+<script defer src="index.js"></script>
 </body>
 </html>

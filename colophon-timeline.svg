@@ -1,6 +1,6 @@
-<svg class="timeline" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 396" width="980" height="396" role="group" aria-labelledby="ct-title ct-desc">
+<svg class="timeline" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 396" width="980" height="396" role="group" aria-labelledby="ct-title" aria-describedby="ct-desc">
 <title id="ct-title">How this website was made, September 28 to October 30, 2026</title>
-<desc id="ct-desc">One row each for a Grok bot, Claude, Codex, Cursor, and Ron Stauffer. Ron proposes the idea in a Grok bot chat on September 28; the Grok bot writes the first file on September 30; Claude, Codex, and Cursor write more; Codex turns them into a skill on October 15. On launch day, October 30, shown hour by hour, Claude builds the site, Codex and the Grok bot research and review it, and Ron approves it. Each mark is listed with its model in this site’s COLOPHON.md.</desc>
+<desc id="ct-desc">One row each for a Grok bot, Claude, Codex, Cursor, and Ron Stauffer. Ron proposes the idea in a Grok bot chat on September 28; the Grok bot writes the first file on September 30; Claude, Codex, and Cursor write more; Codex turns them into a skill on October 15. On launch day, October 30, shown hour by hour, Claude builds the site, Codex and the Grok bot research and review it, and Ron approves it. Times are Mountain Time. Each mark includes the model if known.</desc>
 <style>
   .bg { fill: #F2F3EF; }
   .title { fill: #1C2230; font: 400 22px "IM Fell English", Georgia, "Times New Roman", serif; }
@@ -9,11 +9,11 @@
   .tl-tick { stroke: #545B69; stroke-width: 1.5; }
   .tl-month, .leg { fill: #545B69; font: 400 12.5px "IBM Plex Sans", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
   .tl-panel { fill: #545B69; font: italic 400 13px "IBM Plex Sans", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
-  .tl-release { stroke: #9C762B; stroke-width: 1.5; stroke-dasharray: 3 4; }
-  .tl-release-label { fill: #9C762B; font: 500 12.5px "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; }
-  .tl-path { fill: none; stroke: #545B69; stroke-width: 2; stroke-linejoin: round; opacity: .5; }
+  .tl-release { stroke: #806020; stroke-width: 1.5; stroke-dasharray: 3 4; }
+  .tl-release-label { fill: #806020; font: 500 12.5px "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; }
+  .tl-path { fill: none; stroke: #545B69; stroke-width: 2; stroke-linejoin: round; opacity: .8; }
   .tl-built { fill: #23443D; stroke: #F2F3EF; stroke-width: 2.5; }
-  .tl-reviewed { fill: #F2F3EF; stroke: #9C762B; stroke-width: 3; }
+  .tl-reviewed { fill: #F2F3EF; stroke: #806020; stroke-width: 3; }
   .tl-approved { fill: #1C2230; stroke: #F2F3EF; stroke-width: 2.5; }
 </style>
 <rect class="bg" width="980" height="396" rx="6"/>
@@ -59,30 +59,30 @@
 <text class="tl-release-label" x="386.6" y="76" text-anchor="middle">Skill</text>
 <line class="tl-release" x1="837.7" y1="86" x2="837.7" y2="306"/>
 <text class="tl-release-label" x="837.7" y="76" text-anchor="middle">Launch</text>
-<g><title>Sep 28, 9:22 PM. Ron Stauffer, proposed. Proposed the idea and the name CREDITS.md. Model: Not applicable.</title><path class="tl-approved" d="M190.3 278.5 L197.8 286 L190.3 293.5 L182.8 286 Z"/></g>
-<g><title>Sep 29 to Oct 1. Grok bot, built. Built the template with Ron. Model: Unknown.</title><circle class="tl-built" cx="194.5" cy="110" r="7"/></g>
-<g><title>Sep 30, 8:06 PM. Grok bot, built. Added the first CREDITS.md, to a private iOS app. Model: Unknown.</title><circle class="tl-built" cx="212.9" cy="110" r="7"/></g>
-<g><title>Sep 30, 8:44 PM. Claude, reviewed. Answered the bot&#x27;s open questions and checked its pull request. Model: Claude Opus 5.5 (from its commit trailers).</title><circle class="tl-reviewed" cx="213.2" cy="154" r="5.5"/></g>
-<g><title>Oct 2, 4:41 PM. Ron Stauffer, approved. Merged the first CREDITS.md. Model: Not applicable.</title><path class="tl-approved" d="M234.5 278.5 L242.0 286 L234.5 293.5 L227.0 286 Z"/></g>
-<g><title>Oct 4, 10:58 PM. Claude, built. Pulled the idea out into a reusable kit: a guide, a template, and a skill. Model: Unknown.</title><circle class="tl-built" cx="260.7" cy="154" r="7"/></g>
-<g><title>Oct 4, 11:08 PM. Codex, built. Wrote its first CREDITS.md, for a private company site. Model: GPT-6-based; exact model Unknown.</title><circle class="tl-built" cx="260.8" cy="198" r="7"/></g>
-<g><title>Oct 12, 5:36 PM. Claude, built. Wrote a CREDITS.md for a private Chrome extension. Model: Claude Opus 5.5 (from the file and its commit trailer).</title><circle class="tl-built" cx="350.9" cy="154" r="7"/></g>
-<g><title>Oct 13, 12:16 PM. Cursor, built. Added a CREDITS.md to a private WordPress plugin. Model: Unknown.</title><circle class="tl-built" cx="359.9" cy="242" r="7"/></g>
-<g><title>Oct 15, 7:29 PM. Codex, built. Turned the examples into the repository-credits skill. Model: Unknown.</title><circle class="tl-built" cx="386.6" cy="198" r="7"/></g>
-<g><title>Oct 15, about 7:50 PM. Claude, built. Saved the skill as a Claude skill. Model: Unknown.</title><circle class="tl-built" cx="386.8" cy="154" r="7"/></g>
-<g><title>Oct 29. Claude, researched. Found ten repositories with a CREDITS.md. Model: Unknown.</title><circle class="tl-reviewed" cx="545.4" cy="154" r="5.5"/></g>
-<g><title>Oct 30, 6:15 PM. Claude, built. Built the public convention and this website. Model: Claude Opus 5.5 (configured).</title><circle class="tl-built" cx="619.5" cy="154" r="7"/></g>
-<g><title>Oct 30, 6:24 PM. Ron Stauffer, deployed. Put it live on Cloudflare Pages. Model: Not applicable.</title><path class="tl-approved" d="M630.0 278.5 L637.5 286 L630.0 293.5 L622.5 286 Z"/></g>
-<g><title>Oct 30, 6:55 PM. Codex, researched. Searched its own history for the origin. Model: GPT-6-Astra, high (shown by the tool).</title><circle class="tl-reviewed" cx="666.2" cy="198" r="5.5"/></g>
-<g><title>Oct 30, about 7:20 PM. Grok bot, researched. Found Ron&#x27;s September 28 message. Model: Unknown.</title><circle class="tl-reviewed" cx="695.3" cy="110" r="5.5"/></g>
-<g><title>Oct 30, 8:43 PM. Ron Stauffer, deployed. Connected colophon.md. Model: Not applicable.</title><path class="tl-approved" d="M792.2 278.5 L799.7 286 L792.2 293.5 L784.7 286 Z"/></g>
-<g><title>Oct 30, 9:16 PM. Grok bot, reviewed. Pre-launch review: three fixes. Model: Unknown.</title><circle class="tl-reviewed" cx="830.7" cy="110" r="5.5"/></g>
-<g><title>Oct 30, 9:19 PM. Claude, built. Applied the review. Model: Claude Opus 5.5 (configured).</title><circle class="tl-built" cx="834.2" cy="154" r="7"/></g>
-<g><title>Oct 30, 9:22 PM. Ron Stauffer, approved. Approved it for launch. Model: Not applicable.</title><path class="tl-approved" d="M837.7 278.5 L845.2 286 L837.7 293.5 L830.2 286 Z"/></g>
-<g><title>Oct 30, about 9:30 PM. Grok bot, reviewed. Second review: three small fixes. Model: Unknown.</title><circle class="tl-reviewed" cx="847.0" cy="110" r="5.5"/></g>
-<g><title>Oct 30, about 10:30 PM. Claude, built. Applied the second review and built this chart. Model: Claude Opus 5.5 (configured).</title><circle class="tl-built" cx="917.0" cy="154" r="7"/></g>
-<g><title>Oct 30, about 10:40 PM. Grok bot, reviewed. Final pass: ready to ship. Model: Unknown.</title><circle class="tl-reviewed" cx="928.7" cy="110" r="5.5"/></g>
-<g><title>Oct 30, about 10:50 PM. Claude, built. Applied the final polish. Model: Claude Opus 5.5 (configured).</title><circle class="tl-built" cx="940.3" cy="154" r="7"/></g>
+<g role="img"><title>Sep 28, 9:22 PM. Ron Stauffer, proposed. Proposed the idea and the name CREDITS.md. Model: Not applicable.</title><path class="tl-approved" d="M190.3 278.5 L197.8 286 L190.3 293.5 L182.8 286 Z"/></g>
+<g role="img"><title>Sep 29 to Oct 1. Grok bot, built. Built the template with Ron. Model: Unknown.</title><circle class="tl-built" cx="194.5" cy="110" r="7"/></g>
+<g role="img"><title>Sep 30, 8:06 PM. Grok bot, built. Added the first CREDITS.md, to a private iOS app. Model: Unknown.</title><circle class="tl-built" cx="212.9" cy="110" r="7"/></g>
+<g role="img"><title>Sep 30, 8:44 PM. Claude, reviewed. Answered the bot&#x27;s open questions and checked its pull request. Model: Claude Opus 5.5 (from its commit trailers).</title><circle class="tl-reviewed" cx="213.2" cy="154" r="5.5"/></g>
+<g role="img"><title>Oct 2, 4:41 PM. Ron Stauffer, approved. Merged the first CREDITS.md. Model: Not applicable.</title><path class="tl-approved" d="M234.5 278.5 L242.0 286 L234.5 293.5 L227.0 286 Z"/></g>
+<g role="img"><title>Oct 4, 10:58 PM. Claude, built. Pulled the idea out into a reusable kit: a guide, a template, and a skill. Model: Unknown.</title><circle class="tl-built" cx="260.7" cy="154" r="7"/></g>
+<g role="img"><title>Oct 4, 11:08 PM. Codex, built. Wrote its first CREDITS.md, for a private company site. Model: GPT-6-based; exact model Unknown.</title><circle class="tl-built" cx="260.8" cy="198" r="7"/></g>
+<g role="img"><title>Oct 12, 5:36 PM. Claude, built. Wrote a CREDITS.md for a private Chrome extension. Model: Claude Opus 5.5 (from the file and its commit trailer).</title><circle class="tl-built" cx="350.9" cy="154" r="7"/></g>
+<g role="img"><title>Oct 13, 12:16 PM. Cursor, built. Added a CREDITS.md to a private WordPress plugin. Model: Unknown.</title><circle class="tl-built" cx="359.9" cy="242" r="7"/></g>
+<g role="img"><title>Oct 15, 7:29 PM. Codex, built. Turned the examples into the repository-credits skill. Model: Unknown.</title><circle class="tl-built" cx="386.6" cy="198" r="7"/></g>
+<g role="img"><title>Oct 15, about 7:50 PM. Claude, built. Saved the skill as a Claude skill. Model: Unknown.</title><circle class="tl-built" cx="386.8" cy="154" r="7"/></g>
+<g role="img"><title>Oct 29. Claude, researched. Found ten repositories with a CREDITS.md. Model: Unknown.</title><circle class="tl-reviewed" cx="545.4" cy="154" r="5.5"/></g>
+<g role="img"><title>Oct 30, 6:15 PM. Claude, built. Built the public convention and this website. Model: Claude Opus 5.5 (configured).</title><circle class="tl-built" cx="619.5" cy="154" r="7"/></g>
+<g role="img"><title>Oct 30, 6:24 PM. Ron Stauffer, deployed. Put it live on Cloudflare Pages. Model: Not applicable.</title><path class="tl-approved" d="M630.0 278.5 L637.5 286 L630.0 293.5 L622.5 286 Z"/></g>
+<g role="img"><title>Oct 30, 6:55 PM. Codex, researched. Searched its own history for the origin. Model: GPT-6-Astra, high (shown by the tool).</title><circle class="tl-reviewed" cx="666.2" cy="198" r="5.5"/></g>
+<g role="img"><title>Oct 30, about 7:20 PM. Grok bot, researched. Found Ron&#x27;s September 28 message. Model: Unknown.</title><circle class="tl-reviewed" cx="695.3" cy="110" r="5.5"/></g>
+<g role="img"><title>Oct 30, 8:43 PM. Ron Stauffer, deployed. Connected colophon.md. Model: Not applicable.</title><path class="tl-approved" d="M792.2 278.5 L799.7 286 L792.2 293.5 L784.7 286 Z"/></g>
+<g role="img"><title>Oct 30, 9:16 PM. Grok bot, reviewed. Pre-launch review: three fixes. Model: Unknown.</title><circle class="tl-reviewed" cx="830.7" cy="110" r="5.5"/></g>
+<g role="img"><title>Oct 30, 9:19 PM. Claude, built. Applied the review. Model: Claude Opus 5.5 (configured).</title><circle class="tl-built" cx="834.2" cy="154" r="7"/></g>
+<g role="img"><title>Oct 30, 9:22 PM. Ron Stauffer, approved. Approved it for launch. Model: Not applicable.</title><path class="tl-approved" d="M837.7 278.5 L845.2 286 L837.7 293.5 L830.2 286 Z"/></g>
+<g role="img"><title>Oct 30, about 9:30 PM. Grok bot, reviewed. Second review: three small fixes. Model: Unknown.</title><circle class="tl-reviewed" cx="847.0" cy="110" r="5.5"/></g>
+<g role="img"><title>Oct 30, about 10:30 PM. Claude, built. Applied the second review and built this chart. Model: Claude Opus 5.5 (configured).</title><circle class="tl-built" cx="917.0" cy="154" r="7"/></g>
+<g role="img"><title>Oct 30, about 10:40 PM. Grok bot, reviewed. Final pass: ready to ship. Model: Unknown.</title><circle class="tl-reviewed" cx="928.7" cy="110" r="5.5"/></g>
+<g role="img"><title>Oct 30, about 10:50 PM. Claude, built. Applied the final polish. Model: Claude Opus 5.5 (configured).</title><circle class="tl-built" cx="940.3" cy="154" r="7"/></g>
 <circle class="tl-built" cx="31" cy="370" r="6.5" style="stroke-width:0"/><text class="leg" x="44" y="374">Built</text>
 <circle class="tl-reviewed" cx="109" cy="370" r="5.5"/><text class="leg" x="122" y="374">Reviewed or researched</text>
 <path class="tl-approved" d="M305 363 L312 370 L305 377 L298 370 Z" style="stroke-width:0"/><text class="leg" x="318" y="374">Proposed, deployed, or approved</text>

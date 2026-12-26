@@ -314,3 +314,11 @@ test("the repository colophon renders its launch and the v1.3 release together",
   assert.match(svg, /class="tl-release-label"[^>]*>Launch</);
   assert.match(svg, /class="tl-release-label"[^>]*>v1\.3</);
 });
+
+test("long chart titles keep their full accessible name without running off the SVG", () => {
+  const parsed = parseRows("| 2024-03-01 | Builder |");
+  const title = "How " + "a very long project name ".repeat(8) + "was made";
+  const svg = renderTimelineSVG(parsed, { title });
+  assert.ok(svg.includes('<title id="ct-title">' + title + '</title>'));
+  assert.match(svg, /<text class="title"[^>]*>[^<]{1,66}…<\/text>/);
+});

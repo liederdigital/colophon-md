@@ -27,6 +27,7 @@
 }
 body {
   margin: 0;
+  overflow-wrap: anywhere;
   padding: 4rem 1.5rem;
   background: var(--paper);
   color: var(--ink);
@@ -40,6 +41,7 @@ p { margin: 0 0 1rem; }
 ul { margin: 1.5rem 0 0; padding: 1.25rem 0 0; list-style: none; border-top: 1px solid var(--rule); }
 li { margin: 0.4rem 0; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 a:hover { text-decoration-thickness: 2px; }
 </style>
 </head>

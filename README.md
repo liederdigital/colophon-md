@@ -67,8 +67,9 @@ and fill in the gaps where they don't. It also works after the fact.
 
 | File | What it is |
 |---|---|
-| `index.html`, `404.html` | The website (one static page, no build step) and real 404 page so missing paths don't fall back to `index.html` |
-| `timeline.html`, `timeline.js` | Browser-based `COLOPHON.md` → swimlane timeline SVG generator (zero dependencies) |
+| `index.html`, `404.html` | The homepage and 404 page so missing paths don't fall back to `index.html` |
+| `site.css`, `site.js`, `index.js` | Shared chart styles, interactions and homepage controls |
+| `timeline.html`, `generator.js`, `timeline.js` | Browser-based `COLOPHON.md` → swimlane timeline SVG generator (zero dependencies) |
 | `functions/svg/[owner]/[repo].js` | Cloudflare Pages Function that renders a live `image/svg+xml` timeline at `/svg/owner/repo` |
 | `instructions.md` | Lean, tool-neutral core instructions for AI agents |
 | `guide.md` | Full guide for forensic reconstruction, upgrades, evidence traps, and timeline embeds |
@@ -110,6 +111,24 @@ repository and use:
 
 To preview locally, open `index.html` in a browser, or run `npx serve` in this
 folder so the copy button can load `instructions.md`.
+
+## Checking changes
+
+From the repository root, run these checks with Node.js 22.12+ and Python 3.11+.
+They use standard libraries and local fixtures. No install or network is required.
+
+```sh
+node --test
+python3 test/site.py -v
+```
+
+GitHub Actions runs both suites on pull requests and pushes to main. The checks
+cover the parser and SVG endpoint, page structure and internal links, SVG XML,
+the sample history, the agent snippet, and the published v1.3 checksums.
+
+For changes to the charts, also try both color schemes and a 320 px viewport.
+Tab to a mark, dismiss its details with Escape, and try the text view. Check
+the example, a local file and a public repository before copying an embed.
 
 ## Contributing
 
