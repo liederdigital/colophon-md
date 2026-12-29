@@ -689,6 +689,13 @@ tools and models built it, where they ran, and who directed and reviewed it.
         </div>
       </details>
       <details>
+        <summary>How is this different from AI audit traces and observability?</summary>
+        <div>
+          <p>They cover different halves of the same problem: runtime versus build-time. Observability tools and audit traces—OpenTelemetry, LangSmith, or execution logs in workflow runners like n8n—record what a live AI agent did in production: which inputs it saw, which tool calls ran, and why it made a specific decision.</p>
+          <p>COLOPHON.md records how the software itself was made: who directed it, which tools and models built and reviewed it, and what’s verified versus Unknown. If you already trace your agents in production, a colophon closes the other half of the audit gap.</p>
+        </div>
+      </details>
+      <details>
         <summary>Who’s using it?</summary>
         <div>
           <p>So far, these are all our own public repositories—we’re using the convention across our own projects first. Yours could be next:</p>

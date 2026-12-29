@@ -21,7 +21,7 @@ Private repositories are named with placeholders such as `<ios-app>`.
 | Review | AI: a Grok bot reviewed the site, instructions, and template three times before launch, wrote the change lists for versions 1.1 and 1.1.1, and wrote the critique behind v1.3; Google Antigravity reviewed the repository post-launch. Ron Stauffer approved the launch |
 | Directed by | Ron Stauffer |
 | Human owner | Ron Stauffer (Lieder Digital): proposed the idea and the name `CREDITS.md` on 2026-09-28, directed the work, chose the COLOPHON.md name and byline, and approved the launch on 2026-10-30. The Grok bot says it drafted the first file's wording from his message. How closely he read every page is not recorded |
-| Era | First public commit 2026-10-31 to 2026-12-26 (UTC) |
+| Era | First public commit 2026-10-31 to 2026-12-29 (UTC) |
 | Status | Live at https://colophon.md; public repository |
 
 ## How the work was done
@@ -58,6 +58,7 @@ and expanded the offline checks in GitHub Actions.
 
 | Date | Builder | Role | Surface | Model / mode | Contribution | Evidence |
 |---|---|---|---|---|---|---|
+| 2026-12-29 | Cursor | Built | Cursor cloud agent | Grok 4.7 (shown by the tool as grok-4.7-high); mode: Unknown | Added the site FAQ entry distinguishing COLOPHON.md from runtime AI audit traces and observability tools | This pull request; `index.html`, `CHANGELOG.md` |
 | 2026-12-26 | OpenAI Codex | Reviewed, built and tested | Codex desktop app on macOS | GPT-6 and agent mode (self-reported), exact variant and setting Unknown | Audited the site and generator, fixed accessibility and example issues, tightened response headers, and added offline site and SVG checks to CI | `index.html`, `timeline.html`, `site.js`, `_headers`, `test/site.py`, `test/endpoint.test.mjs`, `.github/workflows/test.yml` |
 | 2026-12-25 | OpenAI Codex | Built and tested | Codex desktop app | GPT-6 (self-reported), exact variant and setting Unknown, agent mode (self-reported) | Fixed timeline parsing and chart labels, added regression tests and set up GitHub Actions to run them | `timeline.js`, `timeline.html`, `test/timeline.test.js`, `.github/workflows/test.yml` |
 | 2026-12-03 | Cursor | built | Cloud agent | Grok 4.7 (shown by the tool as grok-4.7-high-fast); mode: Unknown | Noted in the living guide and FAQ that human sign-off is what makes the record credible, that model names are as the tool reports them, and that subagent work can be marked "via subagent" without a new field. | This pull request |
@@ -177,3 +178,7 @@ Earlier entries stay as written; each correction says what changed.
 - The December 3, 2026 notes in `guide.md` and the site FAQ were written in a
   Cursor cloud agent. The model name is the one the tool reported for that run
   (`grok-4.7-high-fast`). No other computers or logs were searched for this edit.
+- The December 29, 2026 FAQ entry was written in a Cursor cloud agent. The model
+  name is the one the tool reported for that run (`grok-4.7-high`). Mode was not
+  shown. No other computers or logs were searched for this edit. Human review of
+  this change is Unknown.
