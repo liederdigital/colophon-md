@@ -329,7 +329,7 @@ footer p { max-width: var(--prose); margin: 0 0 0.5rem; }
   <section class="band" aria-labelledby="why">
     <div class="prose">
       <h2 id="why">Why keep one</h2>
-      <p>Someone will inherit your codebase: a client taking delivery from an agency, a buyer doing due diligence before an acquisition, an instructor reviewing AI-assisted coursework, the next engineer on the team, or you a year from now. They’ll want to know how the software was actually made, which parts were reviewed, and who signed off.</p>
+      <p>Someone will inherit your codebase: a client taking delivery from an agency, a buyer doing due diligence before an acquisition, the next engineer on the team, or you a year from now. They’ll want to know how the software was actually made, which parts were reviewed, and who signed off.</p>
       <p>Git history won’t tell them. A commit’s author is whichever account made the commit, not necessarily who or what wrote the code. A missing AI note doesn’t prove a person wrote it alone. A tool’s config file shows it was set up, not that it was used.</p>
       <p>COLOPHON.md answers the question in one plain page at the root of the repository. It’s free, public-domain (CC0), and works with any coding agent—or none.</p>
       <p>Think of it as the credits at the end of a film, and as a handoff record you can read in a minute. As a bonus, it doubles as a maintenance log: if a model version later turns out to have a known flaw, or a release cycle felt noticeably weaker, you can see which projects and weeks used that model or setting.</p>
@@ -340,6 +340,7 @@ footer p { max-width: var(--prose); margin: 0 0 0.5rem; }
   <section class="band" aria-labelledby="example">
     <div class="prose">
       <h2 id="example">What it looks like</h2>
+      <p>The Snapshot at the top of a colophon is the 60-second summary most readers stop at. The timeline and Builder history table are optional depth for multi-agent or forensic projects.</p>
       <p>Two timelines: this website’s real history, and a fictional web app from February to September. Each row is a tool or a person, each mark is a piece of work, and the line is the project, handed from tool to tool. Hover, tap, or focus a mark to see the model. Press Escape to close the details. <a href="timeline.html">Generate one from your own COLOPHON.md</a>.</p>
     </div>
     <div class="gallery" id="gallery" role="region" aria-roledescription="carousel" aria-label="Example timelines">
@@ -639,6 +640,10 @@ tools and models built it, where they ran, and who directed and reviewed it.
       <details>
         <summary>Won’t this slow us down?</summary>
         <div><p>It shouldn’t, and if it does, something’s wrong. Agents write the entries themselves, in the same commit or pull request as their work, with every field they can fill already filled. Reviewing the pull request is the sign-off. Anything nobody can confirm is marked Unknown, and the work moves on.</p></div>
+      </details>
+      <details>
+        <summary>When should I skip COLOPHON.md?</summary>
+        <div><p>If a small team writes and reads every line by hand, skip it. The code and your team already answer how it was built. A colophon earns its keep once coding agents, multiple models, or outside contractors are producing code faster than any one person reads it.</p></div>
       </details>
       <details>
         <summary>Does the colophon update on every pull request?</summary>
