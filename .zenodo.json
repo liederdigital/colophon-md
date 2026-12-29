@@ -1,0 +1,21 @@
+{
+  "title": "COLOPHON.md",
+  "upload_type": "software",
+  "license": "CC0-1.0",
+  "creators": [
+    {
+      "name": "Stauffer, Ron",
+      "affiliation": "Lieder Digital"
+    }
+  ],
+  "description": "COLOPHON.md is an open, public-domain (CC0) convention for recording build-time software provenance: who directed a project, which tools and models built and reviewed it, and what is verified versus Unknown. It is a short, honest credits file for AI-built code, meant for client handoffs, codebase due diligence, and whoever inherits the repository next.",
+  "keywords": [
+    "colophon",
+    "software provenance",
+    "AI provenance",
+    "open convention",
+    "markdown",
+    "documentation"
+  ],
+  "access_right": "open"
+}
